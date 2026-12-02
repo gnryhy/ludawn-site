@@ -26,7 +26,7 @@
 
 <article class="doc" id="tr" lang="tr">
 <h1>Gizlilik Politikası</h1>
-<p class="muted">Son güncelleme: 10 Kasım 2026</p>
+<p class="muted">Son güncelleme: 2 Aralık 2026</p>
 <div class="box">
 <p><strong>Oyun:</strong> Üç Ok: Selçuklu Seferi (mağaza adı: Three Arrows: Seljuk Campaign; paket adı <code>com.ludawn.selcuklular</code>)<br>
 <strong>Veri sorumlusu:</strong> Yahya Güner (Ludawn)<br>
@@ -36,9 +36,9 @@
 
 <h2>1. Kısaca</h2>
 <ul>
-<li>Oyun hesap açmadan, misafir olarak oynanır. Ad, telefon, adres, kişi listesi, konum, fotoğraf ya da mikrofon erişimi istemeyiz.</li>
-<li>Anonim kullanım verisi yalnız sen "Kabul" dersen toplanır. Ayarlar'dan istediğin an kapatabilirsin.</li>
-<li>Reklam kimliği toplanmaz.</li>
+<li>Oyun hesap açmadan, misafir olarak oynanır. Ad, telefon, adres, kişi listesi, fotoğraf, mikrofon ya da konum izni istemeyiz.</li>
+<li>Anonim kullanım verisi ve çökme raporları yalnız sen "Kabul" dersen toplanır. Ayarlar'dan istediğin an kapatabilirsin.</li>
+<li>Oyunda isteğe bağlı ödüllü reklamlar var. Reklamları Google AdMob sunar ve bunun için reklam kimliği, IP adresinden tahmin edilen yaklaşık konum ve cihaz bilgisi Google tarafından işlenir. Gereken bölgelerde önce reklam izni sorulur. iOS'ta izleme iznini reddedebilirsin (bkz. 2.6).</li>
 <li>Giriş yaparsan (Google ya da Apple) oyun kaydın hesabına bağlı olarak bulutta saklanır. Hesabını oyunun içinden silebilirsin.</li>
 <li>Verilerini satmayız.</li>
 </ul>
@@ -52,8 +52,9 @@
 <li>Rastgele üretilen anonim kurulum kimliği ve Firebase'in uygulama örneği kimliği.</li>
 <li>Cihaz ve uygulama bilgisi: cihaz modeli, işletim sistemi sürümü, uygulama sürümü, dil ve IP adresinden türetilen ülke ya da bölge. IP adresi saklanmaz.</li>
 </ul>
-<p>Hesap kimliğin analitiğe gönderilmez. Analitik verisi hesabınla eşleştirilmez. "Hayır" dersen hiçbir olay gönderilmez.</p>
-<p>Reklam kimliği toplanmaz. Uygulama Android reklam kimliği iznini içermez ve analitiğin reklam kimliği toplaması kapalıdır.</p>
+<p>Aynı onayla Google Firebase Crashlytics aracılığıyla çökme raporları da toplanır: çökme anındaki hata kaydı (yığın izi), cihaz modeli, işletim sistemi ve uygulama sürümü, dil ve rastgele bir Crashlytics kurulum kimliği. Çökme raporlarına kullanıcı ya da hesap kimliği eklenmez.</p>
+<p>Hesap kimliğin analitiğe gönderilmez. Analitik verisi hesabınla eşleştirilmez. "Hayır" dersen hiçbir olay ve çökme raporu gönderilmez.</p>
+<p>Analitik reklam amacıyla kullanılmaz: analitiğin reklam kimliği toplaması kapalıdır ve analitik verisi reklam kişiselleştirmesi için kullanılmaz. Reklamlar için işlenen veriler 2.6'da anlatılır.</p>
 
 <h3>2.2 Hesap ve bulut kayıt (isteğe bağlı)</h3>
 <p>Giriş yapmak isteğe bağlıdır. Giriş yaparsan Google Firebase Authentication ve Cloud Firestore aracılığıyla şunlar işlenir:</p>
@@ -78,7 +79,19 @@
 </ul>
 
 <h3>2.6 Reklamlar</h3>
-<p>Bu sürümde üçüncü taraf reklam gösterilmez ve reklam amaçlı veri toplanmaz. Oyuna reklam eklendiğinde bu politika önce güncellenir.</p>
+<p>Oyunda isteğe bağlı ödüllü reklamlar gösterilir: bir ödül karşılığında reklam izleyip izlememeyi sen seçersin. İleride seyrek geçiş reklamları da gösterilebilir. Reklamlar Google AdMob (Google LLC / Google Ireland Ltd.) aracılığıyla sunulur. Öğretici bölüm bitmeden reklam altyapısı başlatılmaz ve izin sorulmaz.</p>
+<p>Reklam göstermek ve ölçmek, analiz ve dolandırıcılığı önlemek için Google şu verileri işler:</p>
+<ul>
+<li>Reklam ve cihaz kimlikleri: Android'de reklam kimliği ve uygulama grubu kimliği (app set ID), iOS'ta cihaz kimliği. iOS reklam tanımlayıcısı (IDFA) yalnız izleme iznini verirsen paylaşılır.</li>
+<li>IP adresinden tahmin edilen yaklaşık konum. Kesin konum (GPS) toplanmaz.</li>
+<li>Reklam etkileşimleri: reklamın açılması, dokunmalar, videonun izlenmesi.</li>
+<li>Cihaz bilgisi, performans ve tanılama verileri (ör. reklamın yüklenme süresi, reklam altyapısındaki çökmeler).</li>
+</ul>
+<p><strong>Reklam izni:</strong> Avrupa Ekonomik Alanı, Birleşik Krallık, İsviçre ve Türkiye'de reklamlar başlamadan önce Google'ın izin yönetim platformu (User Messaging Platform) bir izin penceresi gösterir. Kişiselleştirilmiş reklamlara izin verebilir, reddedebilir ya da seçeneklerini ayrıntılı ayarlayabilirsin. İzin vermezsen Google reklamları sana göre kişiselleştirmez. Kararını Ayarlar › "Reklam gizlilik seçenekleri" satırından istediğin an değiştirebilirsin. Bu satır, izin penceresinin gösterildiği bölgelerde görünür.</p>
+<p><strong>iOS izleme izni:</strong> iOS'ta kısa bir açıklamanın ardından Apple'ın sistem penceresi uygulamalar arası izleme iznini sorar. İzin vermezsen reklam tanımlayıcın paylaşılmaz. Reklamlar yine gösterilebilir ama sana göre kişiselleştirilmez. Bu kararı iPhone Ayarlar › Gizlilik ve Güvenlik › İzleme bölümünden değiştirebilirsin.</p>
+<p><strong>Android reklam kimliği:</strong> Reklam kimliğini cihazının ayarlarından (Ayarlar › Gizlilik › Reklamlar ya da Ayarlar › Google › Reklamlar) sıfırlayabilir ya da silebilirsin.</p>
+<p>Reklam içeriği en çok PG düzeyiyle (çoğu izleyiciye uygun, ebeveyn rehberliği önerilen) sınırlıdır. Kumar, alkol, flört, siyaset ve din kategorileri kapalıdır. Test sürümlerinde (TestFlight, Google Play test kanalları) yalnız Google'ın test reklamları gösterilir.</p>
+<p>Google bu verileri kendi gizlilik politikasına göre de işler: <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a> ve <a href="https://policies.google.com/technologies/partner-sites">Google'ın iş ortaklarının uygulamalarından gelen verileri nasıl kullandığı</a>.</p>
 
 <h3>2.7 Cihazda kalan veriler</h3>
 <p>Oyun kaydın, ayarların ve tanılama günlükleri yalnız cihazında durur. Günlüklerde e-posta maskelenir, giriş belirteçleri yazılmaz. Uygulamayı silince bunlar da silinir.</p>
@@ -90,11 +103,12 @@
 <tr><th scope="col">Amaç</th><th scope="col">Veri</th><th scope="col">Dayanak (KVKK md. 5 / GDPR md. 6)</th></tr>
 </thead>
 <tbody>
-<tr><td>Oyunu geliştirmek, dengeyi ölçmek</td><td>2.1</td><td>Açık rıza</td></tr>
+<tr><td>Oyunu geliştirmek, dengeyi ölçmek, çökmeleri düzeltmek</td><td>2.1</td><td>Açık rıza</td></tr>
 <tr><td>Hesap, bulut kayıt, cihazlar arası geçiş</td><td>2.2</td><td>Sözleşmenin ifası (senin isteğinle)</td></tr>
 <tr><td>Satın almayı teslim etmek, geri yüklemek, sahteciliği önlemek</td><td>2.3</td><td>Sözleşmenin ifası, meşru menfaat, yasal yükümlülük</td></tr>
 <tr><td>Oyunu çalıştırmak ve uzaktan ayarlamak</td><td>2.4</td><td>Meşru menfaat</td></tr>
 <tr><td>Liderlik tabloları</td><td>2.5</td><td>Senin isteğin (platform profilin)</td></tr>
+<tr><td>Reklam göstermek ve ölçmek</td><td>2.6</td><td>Açık rıza (izin penceresi, iOS izleme izni), meşru menfaat</td></tr>
 </tbody>
 </table>
 </div>
@@ -106,17 +120,19 @@
 <tr><th scope="col">Hizmet</th><th scope="col">Sağlayıcı</th><th scope="col">Ne için</th></tr>
 </thead>
 <tbody>
-<tr><td>Firebase Analytics, Authentication, Cloud Firestore, Remote Config</td><td>Google LLC / Google Ireland Ltd.</td><td>Analitik, hesap, bulut kayıt, yapılandırma</td></tr>
+<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config</td><td>Google LLC / Google Ireland Ltd.</td><td>Analitik, çökme raporları, hesap, bulut kayıt, yapılandırma</td></tr>
+<tr><td>Google AdMob (reklam altyapısı ve izin yönetim platformu)</td><td>Google LLC / Google Ireland Ltd.</td><td>Reklam gösterimi ve ölçümü, reklam izni</td></tr>
 <tr><td>Google Play Games, Google Play Faturalandırma</td><td>Google</td><td>Liderlik tablosu, ödeme</td></tr>
 <tr><td>Sign in with Apple, Game Center, App Store (iOS)</td><td>Apple</td><td>Giriş, liderlik tablosu, ödeme</td></tr>
 <tr><td>RevenueCat</td><td>RevenueCat, Inc. (ABD)</td><td>Satın alma doğrulama</td></tr>
 </tbody>
 </table>
 </div>
-<p>Bunların dışında verilerini üçüncü kişilere satmaz, kiralamaz ve pazarlama amacıyla aktarmayız. Yasal zorunluluk hâlinde yetkili makamlara bilgi verilebilir.</p>
+<p>Reklam verileri 2.6'da anlatıldığı gibi Google ile paylaşılır. Bunların dışında verilerini üçüncü kişilere satmaz, kiralamaz ve pazarlama amacıyla aktarmayız. Yasal zorunluluk hâlinde yetkili makamlara bilgi verilebilir.</p>
 
 <h2>5. Yurt dışına aktarım</h2>
-<p>Sunucular Türkiye dışındadır. Bulut kayıt Google veri merkezlerinde tutulur. Analitik, kimlik doğrulama ve RevenueCat verileri ABD dahil başka ülkelerde işlenebilir. Aktarımlar sağlayıcıların standart sözleşme hükümlerine dayanır.</p>
+<p>Sunucular Türkiye dışındadır. Bulut kayıt Google veri merkezlerinde tutulur. Analitik, çökme raporu, kimlik doğrulama, reklam (Google AdMob) ve RevenueCat verileri ABD dahil başka ülkelerde işlenebilir.</p>
+<p>Türkiye'den yurt dışına aktarım KVKK md. 9'a göre yapılır: sağlayıcılarla yapılan standart sözleşmelere ya da uygun güvencelere dayanır. Bunların bulunmadığı arızi aktarımlarda açık rızana başvurulur. AB ve Birleşik Krallık'tan aktarımlar sağlayıcıların standart sözleşme hükümlerine ve, uygun olduğunda, AB-ABD Veri Gizliliği Çerçevesi'ne dayanır.</p>
 
 <h2>6. Saklama süreleri</h2>
 <div class="scroll">
@@ -129,6 +145,8 @@
 <tr><td>Kayıt çakışmasında seçmediğin kaydın kopyası</td><td>En çok 30 gün tutulması hedeflenir. Süresi dolan kopya, oyunu bir sonraki açışında silinir. Hesabını silersen o da silinir.</td></tr>
 <tr><td>Hesap kimliği ve e-posta</td><td>Hesabını silene kadar</td></tr>
 <tr><td>Anonim kullanım verisi</td><td>En çok 14 ay (Google Analytics saklama ayarı)</td></tr>
+<tr><td>Çökme raporları</td><td>90 gün (Firebase Crashlytics)</td></tr>
+<tr><td>Reklam verileri</td><td>Biz saklamayız. Google kendi saklama politikasına göre saklar.</td></tr>
 <tr><td>Satın alma kayıtları</td><td>Yasanın gerektirdiği süre boyunca (yasal saklama süreleri)</td></tr>
 </tbody>
 </table>
@@ -139,7 +157,8 @@
 <p>Başvurunu <a href="mailto:support@ludawn.com">support@ludawn.com</a> adresine gönder. En geç 30 gün içinde yanıtlarız. Ayrıca Kişisel Verileri Koruma Kurulu'na ya da bulunduğun ülkenin veri koruma otoritesine şikâyet edebilirsin.</p>
 <p>Oyunun içinden yapabileceklerin:</p>
 <ul>
-<li><strong>Analitiği kapatmak:</strong> Ayarlar › "Anonim kullanım verisi".</li>
+<li><strong>Analitiği ve çökme raporlarını kapatmak:</strong> Ayarlar › "Anonim kullanım verisi".</li>
+<li><strong>Reklam iznini değiştirmek:</strong> Ayarlar › "Reklam gizlilik seçenekleri" (izin penceresinin gösterildiği bölgelerde). iOS izleme izni ve Android reklam kimliği için 2.6'ya bak.</li>
 <li><strong>Hesabını ve bulut kaydını silmek:</strong> Ayarlar › Hesap › "Hesabımı sil". Bulut kaydın ve hesabın silinir. Cihazdaki kayıt kalır ve misafir olarak oynamayı sürdürürsün. Satın alımların mağaza hesabında kalır ve geri yüklenebilir.</li>
 <li><strong>Çıkış yapmak:</strong> Ayarlar › Hesap › "Çıkış yap".</li>
 </ul>
@@ -147,7 +166,7 @@
 <p>Anonim kullanım verisi hesabına bağlı değildir. Bu yüzden seninle eşleştirilemez.</p>
 
 <h2>8. Çocuklar</h2>
-<p>Oyun 13 yaş ve üzeri içindir ve çocuklara yönelik değildir. 13 yaşından küçüklerden bilerek veri toplamayız. Böyle bir durumu fark edersen <a href="mailto:support@ludawn.com">support@ludawn.com</a> adresine yaz, ilgili veriyi sileriz. Ülkendeki yasa rıza için daha büyük bir yaş arıyorsa, o yaşın altındaysan anonim kullanım verisine onay vermeden ve giriş yapmadan önce velinin iznini al.</p>
+<p>Oyun 13 yaş ve üzeri içindir ve çocuklara yönelik değildir. 13 yaşından küçüklerden bilerek veri toplamayız. Böyle bir durumu fark edersen <a href="mailto:support@ludawn.com">support@ludawn.com</a> adresine yaz, ilgili veriyi sileriz. Ülkendeki yasa rıza için daha büyük bir yaş arıyorsa, o yaşın altındaysan anonim kullanım verisine ya da reklam iznine onay vermeden ve giriş yapmadan önce velinin iznini al.</p>
 
 <h2>9. Güvenlik</h2>
 <p>Veriler aktarım sırasında şifrelenir (TLS). Bulut kayda yalnız hesabın sahibi erişebilir (Firestore güvenlik kuralları). Hiçbir yöntem yüzde yüz güvenli değildir. Bir ihlal hâlinde yasal bildirim yükümlülüklerimizi yerine getiririz.</p>
@@ -160,19 +179,19 @@
 
 <article class="doc" id="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: 10 November 2026</p>
+<p class="muted">Last updated: 2 December 2026</p>
 <div class="box">
 <p><strong>Game:</strong> Three Arrows: Seljuk Campaign (Turkish title: <span lang="tr">Üç Ok: Selçuklu Seferi</span>; package name <code>com.ludawn.selcuklular</code>)<br>
 <strong>Data controller:</strong> Yahya Güner (Ludawn)<br>
 <strong>Contact:</strong> <a href="mailto:support@ludawn.com">support@ludawn.com</a></p>
 </div>
-<p>This policy explains which data is processed in the mobile game Three Arrows: Seljuk Campaign, why and how. The game is in Turkish only, so menu names are given in Turkish with their meaning.</p>
+<p>This policy explains which data is processed in the mobile game Three Arrows: Seljuk Campaign, why and how. The game is in Turkish and English. Menu names are given in both languages: the Turkish name first, then the English name in brackets. Use the one that matches your game language.</p>
 
 <h2>1. In short</h2>
 <ul>
-<li>You play as a guest, without an account. We do not ask for your name, phone number, address, contacts, location, photos or microphone.</li>
-<li>Anonymous usage data is collected only if you tap <span lang="tr">"Kabul"</span> ("Accept"). You can turn it off at any time in Settings.</li>
-<li>The advertising ID is not collected.</li>
+<li>You play as a guest, without an account. We do not ask for your name, phone number, address or contacts, or for photo, microphone or location permission.</li>
+<li>Anonymous usage data and crash reports are collected only if you tap <span lang="tr">"Kabul"</span> ("Accept"). You can turn them off at any time in Settings.</li>
+<li>The game shows optional rewarded ads. The ads are served by Google AdMob, and for this Google processes the advertising ID, an approximate location estimated from your IP address and device information. Where required, you are asked for ad consent first. On iOS you can refuse tracking (see 2.6).</li>
 <li>If you sign in (Google or Apple), your game save is stored in the cloud, linked to your account. You can delete your account from inside the game.</li>
 <li>We do not sell your data.</li>
 </ul>
@@ -186,8 +205,9 @@
 <li>A randomly generated anonymous installation ID and the Firebase app instance ID.</li>
 <li>Device and app information: device model, operating system version, app version, language, and the country or region derived from your IP address. The IP address is not stored.</li>
 </ul>
-<p>Your account ID is not sent to analytics. Analytics data is not matched to your account. If you decline, no events are sent.</p>
-<p>The advertising ID is not collected. The app does not include the Android advertising ID permission, and advertising ID collection in analytics is turned off.</p>
+<p>With the same consent, crash reports are collected through Google Firebase Crashlytics: the error record at the moment of the crash (stack trace), device model, operating system and app version, language, and a random Crashlytics installation ID. No user or account ID is added to crash reports.</p>
+<p>Your account ID is not sent to analytics. Analytics data is not matched to your account. If you decline, no events and no crash reports are sent.</p>
+<p>Analytics is not used for advertising: advertising ID collection in analytics is turned off, and analytics data is not used to personalise ads. The data processed for ads is described in 2.6.</p>
 
 <h3>2.2 Account and cloud save (optional)</h3>
 <p>Signing in is optional. If you sign in, the following is processed through Google Firebase Authentication and Cloud Firestore:</p>
@@ -212,7 +232,19 @@
 </ul>
 
 <h3>2.6 Ads</h3>
-<p>This version shows no third-party ads and collects no data for advertising. When ads are added to the game, this policy will be updated first.</p>
+<p>The game shows optional rewarded ads: you choose whether to watch an ad in return for a reward. Occasional interstitial ads may also be shown in the future. The ads are served through Google AdMob (Google LLC / Google Ireland Ltd.). The ad service is not started and no consent is asked before the tutorial ends.</p>
+<p>To show and measure ads, for analytics and to prevent fraud, Google processes the following data:</p>
+<ul>
+<li>Advertising and device IDs: on Android the advertising ID and the app set ID, on iOS a device ID. The iOS advertising identifier (IDFA) is shared only if you allow tracking.</li>
+<li>An approximate location estimated from your IP address. Precise (GPS) location is not collected.</li>
+<li>Ad interactions: ad launches, taps and video views.</li>
+<li>Device information, performance and diagnostic data (for example ad loading times and crashes in the ad service).</li>
+</ul>
+<p><strong>Ad consent:</strong> in the European Economic Area, the United Kingdom, Switzerland and Türkiye, Google's consent management platform (User Messaging Platform) shows a consent message before any ads start. You can allow personalised ads, refuse them or set your choices in detail. If you do not consent, Google does not personalise the ads for you. You can change your choice at any time under <span lang="tr">Ayarlar › "Reklam gizlilik seçenekleri"</span> (Settings › "Ad privacy options"). This row appears in the regions where the consent message is shown.</p>
+<p><strong>iOS tracking permission:</strong> on iOS, after a short explanation, Apple's system prompt asks for permission to track you across apps. If you do not allow it, your advertising identifier is not shared. Ads may still be shown, but they are not personalised for you. You can change this in the iPhone Settings › Privacy &amp; Security › Tracking.</p>
+<p><strong>Android advertising ID:</strong> you can reset or delete the advertising ID in your device settings (Settings › Privacy › Ads, or Settings › Google › Ads).</p>
+<p>Ad content is limited to the PG rating at most (suitable for most audiences, parental guidance suggested). The gambling, alcohol, dating, politics and religion categories are blocked. Test versions (TestFlight, Google Play test tracks) show only Google's test ads.</p>
+<p>Google also processes this data under its own privacy policy: <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a>.</p>
 
 <h3>2.7 Data that stays on your device</h3>
 <p>Your game save, your settings and diagnostic logs stay only on your device. In the logs, email addresses are masked and sign-in tokens are not written. They are removed when you uninstall the app.</p>
@@ -224,11 +256,12 @@
 <tr><th scope="col">Purpose</th><th scope="col">Data</th><th scope="col">Basis (KVKK Art. 5 / GDPR Art. 6)</th></tr>
 </thead>
 <tbody>
-<tr><td>Improving the game, measuring balance</td><td>2.1</td><td>Consent</td></tr>
+<tr><td>Improving the game, measuring balance, fixing crashes</td><td>2.1</td><td>Consent</td></tr>
 <tr><td>Account, cloud save, moving between devices</td><td>2.2</td><td>Performance of a contract (at your request)</td></tr>
 <tr><td>Delivering and restoring purchases, preventing fraud</td><td>2.3</td><td>Performance of a contract, legitimate interest, legal obligation</td></tr>
 <tr><td>Running the game and configuring it remotely</td><td>2.4</td><td>Legitimate interest</td></tr>
 <tr><td>Leaderboards</td><td>2.5</td><td>Your request (your platform profile)</td></tr>
+<tr><td>Showing and measuring ads</td><td>2.6</td><td>Consent (consent message, iOS tracking permission), legitimate interest</td></tr>
 </tbody>
 </table>
 </div>
@@ -241,17 +274,19 @@
 <tr><th scope="col">Service</th><th scope="col">Provider</th><th scope="col">Used for</th></tr>
 </thead>
 <tbody>
-<tr><td>Firebase Analytics, Authentication, Cloud Firestore, Remote Config</td><td>Google LLC / Google Ireland Ltd.</td><td>Analytics, account, cloud save, configuration</td></tr>
+<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config</td><td>Google LLC / Google Ireland Ltd.</td><td>Analytics, crash reports, account, cloud save, configuration</td></tr>
+<tr><td>Google AdMob (ad service and consent management platform)</td><td>Google LLC / Google Ireland Ltd.</td><td>Showing and measuring ads, ad consent</td></tr>
 <tr><td>Google Play Games, Google Play Billing</td><td>Google</td><td>Leaderboard, payment</td></tr>
 <tr><td>Sign in with Apple, Game Center, App Store (iOS)</td><td>Apple</td><td>Sign-in, leaderboard, payment</td></tr>
 <tr><td>RevenueCat</td><td>RevenueCat, Inc. (USA)</td><td>Purchase validation</td></tr>
 </tbody>
 </table>
 </div>
-<p>Apart from these, we do not sell, rent or pass your data to third parties for marketing. Information may be given to the competent authorities where the law requires it.</p>
+<p>Ad data is shared with Google as described in 2.6. Apart from these, we do not sell, rent or pass your data to third parties for marketing. Information may be given to the competent authorities where the law requires it.</p>
 
 <h2>5. International transfers</h2>
-<p>The servers are outside Türkiye. The cloud save is kept in Google data centres. Analytics, authentication and RevenueCat data may be processed in other countries, including the USA. Transfers rely on the providers' standard contractual clauses.</p>
+<p>The servers are outside Türkiye. The cloud save is kept in Google data centres. Analytics, crash report, authentication, ad (Google AdMob) and RevenueCat data may be processed in other countries, including the USA.</p>
+<p>Transfers from Türkiye abroad are made under Article 9 of KVKK: they rely on standard contracts with the providers or other appropriate safeguards. Where these are not available, occasional transfers rely on your explicit consent. Transfers from the EU and the United Kingdom rely on the providers' standard contractual clauses and, where applicable, the EU-U.S. Data Privacy Framework.</p>
 
 <h2>6. Retention</h2>
 <div class="scroll">
@@ -264,6 +299,8 @@
 <tr><td>The copy of the save you did not choose in a save conflict</td><td>Kept for up to 30 days as a target. An expired copy is deleted the next time you open the game. It is also deleted if you delete your account.</td></tr>
 <tr><td>Account ID and email</td><td>Until you delete your account</td></tr>
 <tr><td>Anonymous usage data</td><td>Up to 14 months (Google Analytics retention setting)</td></tr>
+<tr><td>Crash reports</td><td>90 days (Firebase Crashlytics)</td></tr>
+<tr><td>Ad data</td><td>We do not keep it. Google keeps it under its own retention policy.</td></tr>
 <tr><td>Purchase records</td><td>For as long as the law requires (statutory retention periods)</td></tr>
 </tbody>
 </table>
@@ -274,7 +311,8 @@
 <p>Send your request to <a href="mailto:support@ludawn.com">support@ludawn.com</a>. We reply within 30 days at the latest. You may also complain to the Turkish Personal Data Protection Board or to the data protection authority of your country.</p>
 <p>What you can do inside the game:</p>
 <ul>
-<li><strong>Turn off analytics:</strong> <span lang="tr">Ayarlar › "Anonim kullanım verisi"</span> (Settings › "Anonymous usage data").</li>
+<li><strong>Turn off analytics and crash reports:</strong> <span lang="tr">Ayarlar › "Anonim kullanım verisi"</span> (Settings › "Anonymous usage data").</li>
+<li><strong>Change your ad consent:</strong> <span lang="tr">Ayarlar › "Reklam gizlilik seçenekleri"</span> (Settings › "Ad privacy options"), in the regions where the consent message is shown. For the iOS tracking permission and the Android advertising ID, see 2.6.</li>
 <li><strong>Delete your account and cloud save:</strong> <span lang="tr">Ayarlar › Hesap › "Hesabımı sil"</span> (Settings › Account › "Delete my account"). Your cloud save and account are deleted. The save on your device stays and you keep playing as a guest. Your purchases stay in your store account and can be restored.</li>
 <li><strong>Sign out:</strong> <span lang="tr">Ayarlar › Hesap › "Çıkış yap"</span> (Settings › Account › "Sign out").</li>
 </ul>
@@ -282,7 +320,7 @@
 <p>Anonymous usage data is not linked to your account. For that reason it cannot be matched to you.</p>
 
 <h2>8. Children</h2>
-<p>The game is for ages 13 and over and is not directed at children. We do not knowingly collect data from children under 13. If you become aware of such a case, write to <a href="mailto:support@ludawn.com">support@ludawn.com</a> and we will delete the data. If the law in your country sets a higher age for consent and you are below it, ask your parent or guardian for permission before you accept anonymous usage data or sign in.</p>
+<p>The game is for ages 13 and over and is not directed at children. We do not knowingly collect data from children under 13. If you become aware of such a case, write to <a href="mailto:support@ludawn.com">support@ludawn.com</a> and we will delete the data. If the law in your country sets a higher age for consent and you are below it, ask your parent or guardian for permission before you accept anonymous usage data or ad consent, or sign in.</p>
 
 <h2>9. Security</h2>
 <p>Data is encrypted in transit (TLS). Only the account owner can access the cloud save (Firestore security rules). No method is one hundred percent secure. In case of a breach we will meet our legal notification duties.</p>
