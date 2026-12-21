@@ -25,6 +25,8 @@ img{max-width:100%;display:block}
 
 /* Language: both ship in the page, /assets/lang.js picks one. */
 html[data-lang="tr"] body [lang="en"],html[data-lang="en"] body [lang="tr"]{display:none!important}
+/* Turkish names quoted inside an English text stay visible (menu names, the title). */
+html[data-lang="en"] body [lang="en"] span[lang="tr"]{display:inline!important}
 html:not([data-lang]) .lang-switch{display:none}
 html:not([data-lang]) span[lang="en"]::before{content:" / "}
 html[data-lang] .both-only,html[data-lang] .langs{display:none}
