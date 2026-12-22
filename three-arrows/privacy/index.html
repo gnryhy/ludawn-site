@@ -70,7 +70,7 @@
 <h3>2.3 Satın almalar</h3>
 <p>Oyun mağazalarda yayımlandığı andan itibaren satın almalar Google Play ya da App Store üzerinden yapılır. Ödemeyi mağaza alır. Kart ve ödeme bilgilerini görmeyiz.</p>
 <p>Satın almanın doğrulanması ve geri yüklenmesi için RevenueCat hizmeti şunları işler: satın alınan ürün, işlem kimliği, makbuz ya da satın alma belirteci, tarih, ülke ve para birimi, RevenueCat'in anonim kullanıcı kimliği. Giriş yaptıysan bunun yerine hesap kimliğin kullanılır.</p>
-<p>RevenueCat ürünleri ve fiyatları almak için oyun açılırken başlar. Bu yüzden hiçbir şey satın almasan da kullanıcı kimliği, işletim sistemi ve uygulama sürümü, mağaza ülken ve bağlantı bilgisi (IP adresi) RevenueCat'e ulaşır.</p>
+<p>RevenueCat ürünleri ve fiyatları almak için oyun açılırken başlar. Bu yüzden hiçbir şey satın almasan da kullanıcı kimliği, cihaz modeli, dil, işletim sistemi ve uygulama sürümü, mağaza ülken ve bağlantı bilgisi (IP adresi) RevenueCat'e ulaşır.</p>
 
 <h3>2.4 Uzaktan yapılandırma ve sunucu saati</h3>
 <p>Oyun, denge ve acil durum ayarlarını Firebase Remote Config'ten alır. Bu sırada Firebase kurulum kimliği ve teknik bağlantı bilgisi (IP adresi, uygulama sürümü, dil) Google tarafından işlenir. Bu, analitik onayından bağımsızdır ve oyunun çalışması için gereklidir.</p>
@@ -233,7 +233,7 @@
 <h3>2.3 Purchases</h3>
 <p>From the game's first store release, purchases are made through Google Play or the App Store. The store takes the payment. We do not see your card or payment details.</p>
 <p>To validate and restore purchases, the RevenueCat service processes: the product bought, the transaction ID, the receipt or purchase token, the date, the country and currency, and RevenueCat's anonymous user ID. If you are signed in, your account ID is used instead.</p>
-<p>RevenueCat starts when the game opens, to fetch products and prices. So even if you buy nothing, the user ID, the operating system and app version, your store country and connection data (IP address) reach RevenueCat.</p>
+<p>RevenueCat starts when the game opens, to fetch products and prices. So even if you buy nothing, the user ID, device model, language, the operating system and app version, your store country and connection data (IP address) reach RevenueCat.</p>
 
 <h3>2.4 Remote configuration and server time</h3>
 <p>The game fetches balance and emergency settings from Firebase Remote Config. While doing so, Google processes the Firebase installation ID and technical connection data (IP address, app version, language). This does not depend on analytics consent and is needed for the game to work.</p>
