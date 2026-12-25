@@ -26,7 +26,7 @@
 
 <article class="doc" id="tr" lang="tr">
 <h1>Gizlilik Politikası</h1>
-<p class="muted">Son güncelleme: 22 Aralık 2026</p>
+<p class="muted">Son güncelleme: 25 Aralık 2026</p>
 <div class="box">
 <p><strong>Oyun:</strong> Üç Ok: Selçuklu Seferi (mağaza adı: Three Arrows: Seljuk Campaign; paket adı <code>com.ludawn.selcuklular</code>)<br>
 <strong>Veri sorumlusu:</strong> Yahya Güner (Ludawn)<br>
@@ -55,7 +55,7 @@
 </ul>
 <p>Aynı onayla Google Firebase Crashlytics aracılığıyla çökme raporları da toplanır: çökme anındaki hata kaydı (yığın izi), cihaz modeli, işletim sistemi ve uygulama sürümü, dil ve rastgele bir Crashlytics kurulum kimliği. Çökme raporlarına kullanıcı ya da hesap kimliği eklenmez.</p>
 <p>Hesap kimliğin analitiğe gönderilmez. Analitik verisi hesabınla eşleştirilmez. "Hayır" dersen hiçbir olay ve çökme raporu gönderilmez.</p>
-<p>Analitik reklam amacıyla kullanılmaz: analitiğin reklam kimliği toplaması kapalıdır ve analitik verisi reklam kişiselleştirmesi için kullanılmaz. Reklamlar için işlenen veriler 2.6'da anlatılır.</p>
+<p>Analitik verisi reklam kişiselleştirmesi için kullanılmaz ve analitik reklam kimliği toplamaz. Reklam ölçümü için iki aktarım vardır: oyunu kendi reklamlarımızdan yükleyenleri sayabilmek için iOS'taki ilk açılış bilgisi Google Ads'e aktarılır; reklam gösterimini ve gelirini ölçebilmek için Firebase Analytics ile Google AdMob birbirine bağlıdır. Bu aktarımlar yalnız "Kabul" dediysen toplanan analitik verisini kapsar. Reklamlar için işlenen öteki veriler 2.6'da anlatılır.</p>
 
 <h3>2.2 Hesap ve bulut kayıt (isteğe bağlı)</h3>
 <p>Giriş yapmak isteğe bağlıdır. Giriş yaparsan Google Firebase Authentication ve Cloud Firestore aracılığıyla şunlar işlenir:</p>
@@ -117,6 +117,7 @@
 <tr><td>Haftalık liderlik tablosu</td><td>2.5</td><td>Sözleşmenin ifası (giriş yaptığında, senin isteğinle)</td></tr>
 <tr><td>Ad bildirimlerini incelemek</td><td>2.5</td><td>Meşru menfaat</td></tr>
 <tr><td>Reklam göstermek ve ölçmek</td><td>2.6</td><td>Açık rıza (izin penceresi, iOS izleme izni), meşru menfaat</td></tr>
+<tr><td>Kendi reklamlarımızı ölçmek</td><td>2.1</td><td>Açık rıza</td></tr>
 </tbody>
 </table>
 </div>
@@ -130,6 +131,7 @@
 <tbody>
 <tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config</td><td>Google LLC / Google Ireland Ltd.</td><td>Analitik, çökme raporları, hesap, bulut kayıt, haftalık liderlik tablosu, yapılandırma</td></tr>
 <tr><td>Google AdMob (reklam altyapısı ve izin yönetim platformu)</td><td>Google LLC / Google Ireland Ltd.</td><td>Reklam gösterimi ve ölçümü, reklam izni</td></tr>
+<tr><td>Google Ads</td><td>Google LLC / Google Ireland Ltd.</td><td>Oyunun kendi reklamlarının ölçümü</td></tr>
 <tr><td>Google Play Games, Google Play Faturalandırma</td><td>Google</td><td>Liderlik tablosu, ödeme</td></tr>
 <tr><td>Sign in with Apple, Game Center, App Store (iOS)</td><td>Apple</td><td>Giriş, liderlik tablosu, ödeme</td></tr>
 <tr><td>RevenueCat</td><td>RevenueCat, Inc. (ABD)</td><td>Ürün ve fiyat bilgisi, satın alma doğrulama</td></tr>
@@ -137,7 +139,7 @@
 </tbody>
 </table>
 </div>
-<p>Reklam verileri 2.6'da anlatıldığı gibi Google ile paylaşılır. Bunların dışında verilerini üçüncü kişilere satmaz, kiralamaz ve pazarlama amacıyla aktarmayız. Yasal zorunluluk hâlinde yetkili makamlara bilgi verilebilir.</p>
+<p>Reklam verileri 2.6'da anlatıldığı gibi Google ile paylaşılır. Bunların dışında verilerini üçüncü kişilere satmaz, kiralamaz ve 2.1'de anlatılan reklam ölçümü dışında pazarlama amacıyla aktarmayız. Yasal zorunluluk hâlinde yetkili makamlara bilgi verilebilir.</p>
 
 <h2>5. Yurt dışına aktarım</h2>
 <p>Sunucular Türkiye dışındadır. Bulut kayıt Google veri merkezlerinde tutulur. Analitik, çökme raporu, kimlik doğrulama, reklam (Google AdMob) ve RevenueCat verileri ABD dahil başka ülkelerde işlenebilir.</p>
@@ -189,7 +191,7 @@
 
 <article class="doc" id="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: 22 December 2026</p>
+<p class="muted">Last updated: 25 December 2026</p>
 <div class="box">
 <p><strong>Game:</strong> Three Arrows: Seljuk Campaign (Turkish title: <span lang="tr">Üç Ok: Selçuklu Seferi</span>; package name <code>com.ludawn.selcuklular</code>)<br>
 <strong>Data controller:</strong> Yahya Güner (Ludawn)<br>
@@ -218,7 +220,7 @@
 </ul>
 <p>With the same consent, crash reports are collected through Google Firebase Crashlytics: the error record at the moment of the crash (stack trace), device model, operating system and app version, language, and a random Crashlytics installation ID. No user or account ID is added to crash reports.</p>
 <p>Your account ID is not sent to analytics. Analytics data is not matched to your account. If you decline, no events and no crash reports are sent.</p>
-<p>Analytics is not used for advertising: advertising ID collection in analytics is turned off, and analytics data is not used to personalise ads. The data processed for ads is described in 2.6.</p>
+<p>Analytics data is not used to personalise ads, and analytics does not collect the advertising ID. There are two transfers for ad measurement: on iOS, first-open information is passed to Google Ads so that we can count installs that come from our own ads; and Firebase Analytics is linked with Google AdMob so that ad impressions and ad revenue can be measured. These transfers cover only the analytics data collected if you tapped <span lang="tr">"Kabul"</span> ("Accept"). Other data processed for ads is described in 2.6.</p>
 
 <h3>2.2 Account and cloud save (optional)</h3>
 <p>Signing in is optional. If you sign in, the following is processed through Google Firebase Authentication and Cloud Firestore:</p>
@@ -280,6 +282,7 @@
 <tr><td>Weekly leaderboard</td><td>2.5</td><td>Performance of a contract (when you sign in, at your request)</td></tr>
 <tr><td>Reviewing name reports</td><td>2.5</td><td>Legitimate interest</td></tr>
 <tr><td>Showing and measuring ads</td><td>2.6</td><td>Consent (consent message, iOS tracking permission), legitimate interest</td></tr>
+<tr><td>Measuring our own ads</td><td>2.1</td><td>Consent</td></tr>
 </tbody>
 </table>
 </div>
@@ -294,6 +297,7 @@
 <tbody>
 <tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config</td><td>Google LLC / Google Ireland Ltd.</td><td>Analytics, crash reports, account, cloud save, weekly leaderboard, configuration</td></tr>
 <tr><td>Google AdMob (ad service and consent management platform)</td><td>Google LLC / Google Ireland Ltd.</td><td>Showing and measuring ads, ad consent</td></tr>
+<tr><td>Google Ads</td><td>Google LLC / Google Ireland Ltd.</td><td>Measuring the game's own ads</td></tr>
 <tr><td>Google Play Games, Google Play Billing</td><td>Google</td><td>Leaderboard, payment</td></tr>
 <tr><td>Sign in with Apple, Game Center, App Store (iOS)</td><td>Apple</td><td>Sign-in, leaderboard, payment</td></tr>
 <tr><td>RevenueCat</td><td>RevenueCat, Inc. (USA)</td><td>Product and price information, purchase validation</td></tr>
@@ -301,7 +305,7 @@
 </tbody>
 </table>
 </div>
-<p>Ad data is shared with Google as described in 2.6. Apart from these, we do not sell, rent or pass your data to third parties for marketing. Information may be given to the competent authorities where the law requires it.</p>
+<p>Ad data is shared with Google as described in 2.6. Apart from these, we do not sell or rent your data, or pass it to third parties for marketing other than the ad measurement described in 2.1. Information may be given to the competent authorities where the law requires it.</p>
 
 <h2>5. International transfers</h2>
 <p>The servers are outside Türkiye. The cloud save is kept in Google data centres. Analytics, crash report, authentication, ad (Google AdMob) and RevenueCat data may be processed in other countries, including the USA.</p>
