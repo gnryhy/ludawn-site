@@ -113,7 +113,7 @@
 <li>Savaş kayıtların: iki tarafın kadrosu, savaşta verilen komutlar, sonuç ve zaman.</li>
 <li>Bir adı bildirirsen: bildirilen ad, seçtiğin neden ve zaman.</li>
 </ul>
-<p>Başka oyuncular takma adını, puanını ve savunma ordunu görür. E-posta adresin ve hesap kimliğin onlara gösterilmez. Savaş kayıtları sezon bitince silinir, en çok 30 gün saklanır.</p>
+<p>Başka oyuncular takma adını ve puanını görür; savunma ordunu ise savaş sırasında görür, kadron önceden gizlidir. E-posta adresin ve hesap kimliğin onlara gösterilmez. Savaş kayıtları sezon bittikten sonra iki gün içinde silinir, en çok 30 gün saklanır.</p>
 
 <h2>3. Amaçlar ve hukuki dayanak</h2>
 <div class="scroll">
@@ -158,7 +158,7 @@
 <p>Reklam verileri 2.6'da anlatıldığı gibi Google ile paylaşılır. Bunların dışında verilerini üçüncü kişilere satmaz, kiralamaz ve 2.1'de anlatılan reklam ölçümü dışında pazarlama amacıyla aktarmayız. Yasal zorunluluk hâlinde yetkili makamlara bilgi verilebilir.</p>
 
 <h2>5. Yurt dışına aktarım</h2>
-<p>Sunucular Türkiye dışındadır. Bulut kayıt Google veri merkezlerinde tutulur. Er Meydanı verileri Avrupa Birliği'ndeki Google Cloud sunucularında işlenir. Yedeklerin şifreli bir kopyası Türkiye'de, Ludawn'ın kendi diskinde de saklanır. Analitik, çökme raporu, kimlik doğrulama, uygulama doğrulaması, reklam (Google AdMob) ve RevenueCat verileri ABD dahil başka ülkelerde işlenebilir.</p>
+<p>Sunucular Türkiye dışındadır. Bulut kayıt Google veri merkezlerinde tutulur. Er Meydanı verileri Avrupa Birliği'ndeki Google Cloud sunucularında işlenir. Er Meydanı veritabanının günlük yedeği yalnız şifreli bir kopya olarak Türkiye'de, Ludawn'ın kendi diskinde tutulur; Google'ın otomatik yedeği kullanılmaz. Yedeklerin şifreli bir kopyası Türkiye'de, Ludawn'ın kendi diskinde de saklanır. Analitik, çökme raporu, kimlik doğrulama, uygulama doğrulaması, reklam (Google AdMob) ve RevenueCat verileri ABD dahil başka ülkelerde işlenebilir.</p>
 <p>Türkiye'den yurt dışına aktarım KVKK md. 9'a göre yapılır: sağlayıcılarla yapılan standart sözleşmelere ya da uygun güvencelere dayanır. Bunların bulunmadığı arızi aktarımlarda açık rızana başvurulur. AB ve Birleşik Krallık'tan aktarımlar sağlayıcıların standart sözleşme hükümlerine ve, uygun olduğunda, AB-ABD Veri Gizliliği Çerçevesi'ne dayanır.</p>
 
 <h2>6. Saklama süreleri</h2>
@@ -171,14 +171,14 @@
 <tr><td>Bulut kayıt (ana kayıt)</td><td>Hesabını silene kadar</td></tr>
 <tr><td>Kayıt çakışmasında seçmediğin kaydın kopyası</td><td>En çok 30 gün tutulması hedeflenir. Süresi dolan kopya, oyunu bir sonraki açışında silinir. Hesabını silersen o da silinir.</td></tr>
 <tr><td>Hesap kimliği ve e-posta</td><td>Hesabını silene kadar. Google'ın yedek sistemlerinden en geç 180 gün içinde silinir.</td></tr>
-<tr><td>Yedek kopyalar (bulut kayıt, haftalık tablo, hesap kimliği ve e-posta)</td><td>Arıza ya da veri kaybında geri yükleyebilmek için tutulur. Her yedek en geç 30 gün içinde silinir. Hesabını silersen verilerin bu yedeklerden de en geç 30 gün içinde çıkar.</td></tr>
+<tr><td>Yedek kopyalar (bulut kayıt, haftalık tablo, Er Meydanı, hesap kimliği ve e-posta)</td><td>Arıza ya da veri kaybında geri yükleyebilmek için tutulur. Her yedek en geç 30 gün içinde silinir. Hesabını silersen verilerin bu yedeklerden de en geç 30 gün içinde çıkar.</td></tr>
 <tr><td>Anonim kullanım verisi</td><td>En çok 14 ay (Google Analytics'te ve kendi şifreli diskimizdeki kopyada)</td></tr>
 <tr><td>Çökme raporları</td><td>90 gün (Firebase Crashlytics)</td></tr>
 <tr><td>Reklam verileri</td><td>Biz saklamayız. Google kendi saklama politikasına göre saklar.</td></tr>
 <tr><td>Satın alma kayıtları</td><td>Yasanın gerektirdiği süre boyunca (yasal saklama süreleri)</td></tr>
 <tr><td>Haftalık tablo kayıtları ve ad bildirimleri</td><td>Haftanın başından yaklaşık beş hafta sonra kendiliğinden silinir. Hesabını silersen tablodaki satırların da silinir.</td></tr>
 <tr><td>Er Meydanı kaydı (takma ad, puan, savunma kadrosu)</td><td>Hesabını silene kadar</td></tr>
-<tr><td>Er Meydanı savaş kayıtları</td><td>Savaş kayıtları sezon bitince silinir, en çok 30 gün saklanır.</td></tr>
+<tr><td>Er Meydanı savaş kayıtları</td><td>Savaş kayıtları sezon bittikten sonra iki gün içinde silinir, en çok 30 gün saklanır.</td></tr>
 </tbody>
 </table>
 </div>
@@ -296,7 +296,7 @@
 <li>Your battle records: both line-ups, the commands given in the battle, the result and the time.</li>
 <li>If you report a name: the reported name, the reason you chose and the time.</li>
 </ul>
-<p>Other players see your username, your score and your defending army. They are not shown your email address or your account ID. Battle records are deleted when the season ends and are kept for 30 days at most.</p>
+<p>Other players see your username and your score; they see your defending army during the battle, and your line-up is hidden beforehand. They are not shown your email address or your account ID. Battle records are deleted within two days after the season ends and are kept for 30 days at most.</p>
 
 <h2>3. Purposes and legal basis</h2>
 <div class="scroll">
@@ -342,7 +342,7 @@
 <p>Ad data is shared with Google as described in 2.6. Apart from these, we do not sell or rent your data, or pass it to third parties for marketing other than the ad measurement described in 2.1. Information may be given to the competent authorities where the law requires it.</p>
 
 <h2>5. International transfers</h2>
-<p>The servers are outside Türkiye. The cloud save is kept in Google data centres. Field of Honour data is processed on Google Cloud servers in the European Union. An encrypted copy of the backups is also kept in Türkiye, on Ludawn's own disk. Analytics, crash report, authentication, app verification, ad (Google AdMob) and RevenueCat data may be processed in other countries, including the USA.</p>
+<p>The servers are outside Türkiye. The cloud save is kept in Google data centres. Field of Honour data is processed on Google Cloud servers in the European Union. The daily backup of the Field of Honour database is kept only as an encrypted copy in Türkiye, on Ludawn's own disk; Google's automatic backup is not used. An encrypted copy of the backups is also kept in Türkiye, on Ludawn's own disk. Analytics, crash report, authentication, app verification, ad (Google AdMob) and RevenueCat data may be processed in other countries, including the USA.</p>
 <p>Transfers from Türkiye abroad are made under Article 9 of KVKK: they rely on standard contracts with the providers or other appropriate safeguards. Where these are not available, occasional transfers rely on your explicit consent. Transfers from the EU and the United Kingdom rely on the providers' standard contractual clauses and, where applicable, the EU-U.S. Data Privacy Framework.</p>
 
 <h2>6. Retention</h2>
@@ -355,14 +355,14 @@
 <tr><td>Cloud save (main save)</td><td>Until you delete your account</td></tr>
 <tr><td>The copy of the save you did not choose in a save conflict</td><td>Kept for up to 30 days as a target. An expired copy is deleted the next time you open the game. It is also deleted if you delete your account.</td></tr>
 <tr><td>Account ID and email</td><td>Until you delete your account. They are removed from Google's backup systems within 180 days.</td></tr>
-<tr><td>Backup copies (cloud save, weekly leaderboard, account ID and email)</td><td>Kept so that we can restore data after a failure or loss. Each backup is deleted within 30 days at the latest. If you delete your account, your data also leaves these backups within 30 days at the latest.</td></tr>
+<tr><td>Backup copies (cloud save, weekly leaderboard, Field of Honour, account ID and email)</td><td>Kept so that we can restore data after a failure or loss. Each backup is deleted within 30 days at the latest. If you delete your account, your data also leaves these backups within 30 days at the latest.</td></tr>
 <tr><td>Anonymous usage data</td><td>Up to 14 months (in Google Analytics and in the copy on our own encrypted disk)</td></tr>
 <tr><td>Crash reports</td><td>90 days (Firebase Crashlytics)</td></tr>
 <tr><td>Ad data</td><td>We do not keep it. Google keeps it under its own retention policy.</td></tr>
 <tr><td>Purchase records</td><td>For as long as the law requires (statutory retention periods)</td></tr>
 <tr><td>Weekly leaderboard records and name reports</td><td>Deleted automatically about five weeks after the start of the week. If you delete your account, your leaderboard rows are deleted as well.</td></tr>
 <tr><td>Field of Honour record (username, score, defence line-up)</td><td>Until you delete your account</td></tr>
-<tr><td>Field of Honour battle records</td><td>Battle records are deleted when the season ends and are kept for 30 days at most.</td></tr>
+<tr><td>Field of Honour battle records</td><td>Battle records are deleted within two days after the season ends and are kept for 30 days at most.</td></tr>
 </tbody>
 </table>
 </div>
