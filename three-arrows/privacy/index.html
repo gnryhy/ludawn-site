@@ -81,7 +81,7 @@
 <ul>
 <li>Android: Google Play Games. Play Games profilin varsa oyun açılışta sessizce giriş dener ve puanlarını Google'a gönderir. Tabloda Play Games oyuncu adın görünür. Play Games'e giriş yapılmamışsa puan gönderilmez. Bu veriler Google'ın kendi gizlilik politikasına tabidir ve Play Games ayarlarından yönetilir.</li>
 <li>iOS: Apple Game Center. Aynı şekilde Apple'ın koşullarına tabidir.</li>
-<li><strong>Haftalık meydan okuma:</strong> Apple ya da Google ile giriş yaptıysan haftalık derecen oyunun kendi liderlik tablosuna yazılır (Google Cloud Firestore). Öbür oyuncular görünen adını, kademeni ve evreni görür. Kayıtta ayrıca platformun (iOS ya da Android), oyunun derleme numarası ve koşunun zamanı bulunur. Görünen ad, sen seçersen Play Games ya da Game Center oyuncu adındır; seçmezsen oyunun verdiği bir addır. Hesap kimliğin, e-posta adresin ve Google hesabındaki adın yazılmaz; satırın, hesap kimliğinden üretilen ve her hafta değişen bir kodla tutulur. Giriş yapmadıysan tabloya bir şey yazılmaz. Bir oyuncunun adını bildirirsen bildirilen satır, görünen ad, seçtiğin neden ve zaman kaydedilir; kayıtta kimliğin yazmaz, yalnız aynı bildirimin yinelenmesini önleyen bir kod bulunur. Bildirimleri yalnız biz okuruz ve uygunsuz bir adı herkesten gizleyebiliriz.</li>
+<li><strong>Haftalık meydan okuma:</strong> Apple ya da Google ile giriş yaptıysan haftalık derecen oyunun kendi liderlik tablosuna yazılır (Google Cloud Firestore). Öbür oyuncular görünen adını, kademeni ve evreni görür. Kayıtta ayrıca platformun (iOS ya da Android), oyunun derleme numarası ve meydan okumanın zamanı bulunur. Görünen ad, sen seçersen Play Games ya da Game Center oyuncu adındır; seçmezsen oyunun verdiği bir addır. Hesap kimliğin, e-posta adresin ve Google hesabındaki adın yazılmaz; satırın, hesap kimliğinden üretilen ve her hafta değişen bir kodla tutulur. Giriş yapmadıysan tabloya bir şey yazılmaz. Bir oyuncunun adını bildirirsen bildirilen satır, görünen ad, seçtiğin neden ve zaman kaydedilir; kayıtta kimliğin yazmaz, yalnız aynı bildirimin yinelenmesini önleyen bir kod bulunur. Bildirimleri yalnız biz okuruz ve uygunsuz bir adı herkesten gizleyebiliriz.</li>
 </ul>
 
 <h3>2.6 Reklamlar</h3>
@@ -138,20 +138,20 @@
 </div>
 
 <h2>4. Kimlerle çalışıyoruz (veri işleyenler)</h2>
-<div class="scroll">
+<div class="scroll stack">
 <table>
 <thead>
 <tr><th scope="col">Hizmet</th><th scope="col">Sağlayıcı</th><th scope="col">Ne için</th></tr>
 </thead>
 <tbody>
-<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td>Google LLC / Google Ireland Ltd.</td><td>Analitik, çökme raporları, hesap, bulut kayıt, haftalık liderlik tablosu, kötüye kullanımı önleme, yapılandırma</td></tr>
-<tr><td>Google Cloud (Cloud Run, Firestore)</td><td>Google LLC / Google Ireland Ltd.</td><td>Er Meydanı sunucusu (Avrupa Birliği)</td></tr>
-<tr><td>Google AdMob (reklam altyapısı ve izin yönetim platformu)</td><td>Google LLC / Google Ireland Ltd.</td><td>Reklam gösterimi ve ölçümü, reklam izni</td></tr>
-<tr><td>Google Ads</td><td>Google LLC / Google Ireland Ltd.</td><td>Oyunun kendi reklamlarının ölçümü</td></tr>
-<tr><td>Google Play Games, Google Play Faturalandırma, Google Play Integrity</td><td>Google</td><td>Liderlik tablosu, ödeme, uygulama doğrulaması</td></tr>
-<tr><td>Sign in with Apple, Game Center, App Store, App Attest (iOS)</td><td>Apple</td><td>Giriş, liderlik tablosu, ödeme, uygulama doğrulaması</td></tr>
-<tr><td>RevenueCat</td><td>RevenueCat, Inc. (ABD)</td><td>Ürün ve fiyat bilgisi, satın alma doğrulama</td></tr>
-<tr><td>GitHub Pages (ludawn.com)</td><td>GitHub, Inc. (ABD)</td><td>Sunucu saati, web sitesi</td></tr>
+<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td data-label="Sağlayıcı">Google LLC / Google Ireland Ltd.</td><td data-label="Ne için">Analitik, çökme raporları, hesap, bulut kayıt, haftalık liderlik tablosu, kötüye kullanımı önleme, yapılandırma</td></tr>
+<tr><td>Google Cloud (Cloud Run, Firestore)</td><td data-label="Sağlayıcı">Google LLC / Google Ireland Ltd.</td><td data-label="Ne için">Er Meydanı sunucusu (Avrupa Birliği)</td></tr>
+<tr><td>Google AdMob (reklam altyapısı ve izin yönetim platformu)</td><td data-label="Sağlayıcı">Google LLC / Google Ireland Ltd.</td><td data-label="Ne için">Reklam gösterimi ve ölçümü, reklam izni</td></tr>
+<tr><td>Google Ads</td><td data-label="Sağlayıcı">Google LLC / Google Ireland Ltd.</td><td data-label="Ne için">Oyunun kendi reklamlarının ölçümü</td></tr>
+<tr><td>Google Play Games, Google Play Faturalandırma, Google Play Integrity</td><td data-label="Sağlayıcı">Google</td><td data-label="Ne için">Liderlik tablosu, ödeme, uygulama doğrulaması</td></tr>
+<tr><td>Sign in with Apple, Game Center, App Store, App Attest (iOS)</td><td data-label="Sağlayıcı">Apple</td><td data-label="Ne için">Giriş, liderlik tablosu, ödeme, uygulama doğrulaması</td></tr>
+<tr><td>RevenueCat</td><td data-label="Sağlayıcı">RevenueCat, Inc. (ABD)</td><td data-label="Ne için">Ürün ve fiyat bilgisi, satın alma doğrulama</td></tr>
+<tr><td>GitHub Pages (ludawn.com)</td><td data-label="Sağlayıcı">GitHub, Inc. (ABD)</td><td data-label="Ne için">Sunucu saati, web sitesi</td></tr>
 </tbody>
 </table>
 </div>
@@ -264,7 +264,7 @@
 <ul>
 <li>Android: Google Play Games. If you have a Play Games profile, the game tries a silent sign-in at launch and sends your scores to Google. Your Play Games player name is shown on the leaderboard. If you are not signed in to Play Games, no score is sent. This data is subject to Google's own privacy policy and is managed in the Play Games settings.</li>
 <li>iOS: Apple Game Center. In the same way, it is subject to Apple's terms.</li>
-<li><strong>Weekly Challenge:</strong> If you are signed in with Apple or Google, your weekly result is written to the game's own leaderboard (Google Cloud Firestore). Other players see your display name, tier and stage. The record also holds your platform (iOS or Android), the game's build number and the time of the run. The display name is your Play Games or Game Center player name if you choose to show it, and otherwise a name the game gives you. Your account ID, your email address and the name on your Google account are not written; your row is kept under a code made from your account ID that changes every week. If you are not signed in, nothing is written to the leaderboard. If you report a player's name, the reported row, the name shown, the reason you chose and the time are recorded; the record does not name you and holds only a code that prevents the same report from being repeated. Only we read the reports, and we can hide an inappropriate name for everyone.</li>
+<li><strong>Weekly Challenge:</strong> If you are signed in with Apple or Google, your weekly result is written to the game's own leaderboard (Google Cloud Firestore). Other players see your display name, tier and stage. The record also holds your platform (iOS or Android), the game's build number and the time of the attempt. The display name is your Play Games or Game Center player name if you choose to show it, and otherwise a name the game gives you. Your account ID, your email address and the name on your Google account are not written; your row is kept under a code made from your account ID that changes every week. If you are not signed in, nothing is written to the leaderboard. If you report a player's name, the reported row, the name shown, the reason you chose and the time are recorded; the record does not name you and holds only a code that prevents the same report from being repeated. Only we read the reports, and we can hide an inappropriate name for everyone.</li>
 </ul>
 
 <h3>2.6 Ads</h3>
@@ -322,20 +322,20 @@
 <p>KVKK is the Turkish Personal Data Protection Law No. 6698.</p>
 
 <h2>4. Who we work with (processors)</h2>
-<div class="scroll">
+<div class="scroll stack">
 <table>
 <thead>
 <tr><th scope="col">Service</th><th scope="col">Provider</th><th scope="col">Used for</th></tr>
 </thead>
 <tbody>
-<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td>Google LLC / Google Ireland Ltd.</td><td>Analytics, crash reports, account, cloud save, weekly leaderboard, abuse prevention, configuration</td></tr>
-<tr><td>Google Cloud (Cloud Run, Firestore)</td><td>Google LLC / Google Ireland Ltd.</td><td>Field of Honour server (European Union)</td></tr>
-<tr><td>Google AdMob (ad service and consent management platform)</td><td>Google LLC / Google Ireland Ltd.</td><td>Showing and measuring ads, ad consent</td></tr>
-<tr><td>Google Ads</td><td>Google LLC / Google Ireland Ltd.</td><td>Measuring the game's own ads</td></tr>
-<tr><td>Google Play Games, Google Play Billing, Google Play Integrity</td><td>Google</td><td>Leaderboard, payment, app verification</td></tr>
-<tr><td>Sign in with Apple, Game Center, App Store, App Attest (iOS)</td><td>Apple</td><td>Sign-in, leaderboard, payment, app verification</td></tr>
-<tr><td>RevenueCat</td><td>RevenueCat, Inc. (USA)</td><td>Product and price information, purchase validation</td></tr>
-<tr><td>GitHub Pages (ludawn.com)</td><td>GitHub, Inc. (USA)</td><td>Server time, website</td></tr>
+<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td data-label="Provider">Google LLC / Google Ireland Ltd.</td><td data-label="Used for">Analytics, crash reports, account, cloud save, weekly leaderboard, abuse prevention, configuration</td></tr>
+<tr><td>Google Cloud (Cloud Run, Firestore)</td><td data-label="Provider">Google LLC / Google Ireland Ltd.</td><td data-label="Used for">Field of Honour server (European Union)</td></tr>
+<tr><td>Google AdMob (ad service and consent management platform)</td><td data-label="Provider">Google LLC / Google Ireland Ltd.</td><td data-label="Used for">Showing and measuring ads, ad consent</td></tr>
+<tr><td>Google Ads</td><td data-label="Provider">Google LLC / Google Ireland Ltd.</td><td data-label="Used for">Measuring the game's own ads</td></tr>
+<tr><td>Google Play Games, Google Play Billing, Google Play Integrity</td><td data-label="Provider">Google</td><td data-label="Used for">Leaderboard, payment, app verification</td></tr>
+<tr><td>Sign in with Apple, Game Center, App Store, App Attest (iOS)</td><td data-label="Provider">Apple</td><td data-label="Used for">Sign-in, leaderboard, payment, app verification</td></tr>
+<tr><td>RevenueCat</td><td data-label="Provider">RevenueCat, Inc. (USA)</td><td data-label="Used for">Product and price information, purchase validation</td></tr>
+<tr><td>GitHub Pages (ludawn.com)</td><td data-label="Provider">GitHub, Inc. (USA)</td><td data-label="Used for">Server time, website</td></tr>
 </tbody>
 </table>
 </div>
