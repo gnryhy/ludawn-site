@@ -39,7 +39,7 @@
 <ul>
 <li>Oyun hesap açmadan, misafir olarak oynanır. Ad, telefon, adres, kişi listesi, fotoğraf, mikrofon ya da konum izni istemeyiz.</li>
 <li>Anonim kullanım verisi ve çökme raporları yalnız sen "Kabul" dersen toplanır. Ayarlar'dan istediğin an kapatabilirsin.</li>
-<li>Oyunda isteğe bağlı ödüllü reklamlar ve seyrek geçiş reklamları var. Reklamları Google AdMob sunar ve bunun için reklam kimliği, IP adresinden tahmin edilen yaklaşık konum ve cihaz bilgisi Google tarafından işlenir. Gereken bölgelerde önce reklam izni sorulur. iOS'ta izleme iznini reddedebilirsin (bkz. 2.6).</li>
+<li>Oyunda isteğe bağlı ödüllü reklamlar ve geçiş reklamları var. Reklamları Google AdMob sunar ve bunun için reklam kimliği, IP adresinden tahmin edilen yaklaşık konum ve cihaz bilgisi Google tarafından işlenir. Gereken bölgelerde önce reklam izni sorulur. iOS'ta izleme iznini reddedebilirsin (bkz. 2.6).</li>
 <li>Giriş yaparsan (Google ya da Apple) oyun kaydın hesabına bağlı olarak bulutta saklanır. Hesabını oyunun içinden silebilirsin.</li>
 <li>Verilerini satmayız.</li>
 </ul>
@@ -85,7 +85,7 @@
 </ul>
 
 <h3>2.6 Reklamlar</h3>
-<p>Oyunda isteğe bağlı ödüllü reklamlar gösterilir: bir ödül karşılığında reklam izleyip izlememeyi sen seçersin. Geçiş reklamları seyrektir: yalnız dalga hattında her 10 dalgada bir gelen boss savaşından sonra gösterilir, süreye bağlı geçiş reklamı yoktur. Mağazadaki "Geçiş reklamı yok" ürünüyle geçiş reklamlarını kaldırabilirsin. Reklamlar Google AdMob (Google LLC / Google Ireland Ltd.) aracılığıyla sunulur. Öğretici bölüm bitmeden reklam altyapısı başlatılmaz ve izin sorulmaz.</p>
+<p>Oyunda isteğe bağlı ödüllü reklamlar gösterilir: bir ödül karşılığında reklam izleyip izlememeyi sen seçersin. Geçiş reklamları iki yerde gösterilir. Dalga hattında yalnız her 10 dalgada bir gelen boss savaşından sonra çıkar. Haftalık meydan okumada her denemenin, Er Meydanı'nda her savaşın sonunda bir geçiş reklamı çıkar. Haftalıkta sonuç ekranında ödüllü reklam izlediysen geçiş reklamı çıkmaz. Süreye bağlı geçiş reklamı yoktur. Mağazadaki "Geçiş reklamı yok" ürünü geçiş reklamlarının hepsini kaldırır. Ödüllü reklamlar isteğe bağlı kalır. Reklamlar Google AdMob (Google LLC / Google Ireland Ltd.) aracılığıyla sunulur. Öğretici bölüm bitmeden reklam altyapısı başlatılmaz ve izin sorulmaz. "Geçiş reklamı yok" ve "Reklamsız ödül" ürünlerinin ikisine de sahipsen reklam altyapısı hiç başlatılmaz; reklam izni penceresi ve iOS izleme sorusu da açılmaz.</p>
 <p>Reklam göstermek ve ölçmek, analiz ve dolandırıcılığı önlemek için Google şu verileri işler:</p>
 <ul>
 <li>Reklam ve cihaz kimlikleri: Android'de reklam kimliği ve uygulama grubu kimliği (app set ID), iOS'ta cihaz kimliği. iOS reklam tanımlayıcısı (IDFA) yalnız izleme iznini verirsen paylaşılır.</li>
@@ -103,6 +103,18 @@
 <p>Giriş yapmadıysan oyun kaydın ve ayarların yalnız cihazında durur; giriş yaptıysan kaydının bir kopyası bulutta da tutulur (bkz. 2.2). Tanılama günlükleri yalnız cihazındadır. Günlüklerde e-posta maskelenir, giriş belirteçleri yazılmaz. Uygulamayı silince cihazdaki veriler de silinir. iPhone ya da iPad'de iCloud yedeği açıksa bu veriler cihaz yedeğine girebilir; o yedek senin Apple hesabında durur, bize ulaşmaz.</p>
 <p>Bildirimler isteğe bağlıdır: kervansarayın dolduğunu ya da Günlük Kervan'ın geldiğini haber verir. Cihazında planlanır, sunucudan gönderilmez; bunun için bir bildirim kimliği toplanmaz. Ayarlar › "Bildirimler" satırından kapatabilirsin.</p>
 
+<h3>2.8 Uygulama doğrulaması (kötüye kullanımı önleme)</h3>
+<p>Oyun, sunucuya giden isteklerin gerçek uygulamadan ve değiştirilmemiş bir cihazdan geldiğini Firebase App Check ile denetler. Bunun için Android'de Google Play Integrity, iOS'ta Apple App Attest uygulamaya ve cihaza ilişkin doğrulama bilgisi üretir. Bu bilgi doğrulama için Google'a, iOS'ta Apple'a da gönderilir. Reklam ya da izleme için kullanılmaz. Firebase doğrulama malzemesini saklamaz. Verilen belirteç en çok 7 gün geçerlidir. Bu denetim analitik onayına bağlı değildir.</p>
+<h3>2.9 Er Meydanı (isteğe bağlı çevrim içi savaşlar)</h3>
+<p>Er Meydanı için Apple ya da Google ile giriş yapman gerekir. Savaşlar kendi sunucumuzda, Avrupa Birliği'ndeki Google Cloud üzerinde denetlenir ve saklanır. Sunucu şunları işler:</p>
+<ul>
+<li>Hesap kimliğin ve takma adın (seçersen Play Games ya da Game Center oyuncu adın; seçmezsen oyunun verdiği bir ad).</li>
+<li>Puanın ve savunma kadron (savunma ordun).</li>
+<li>Savaş kayıtların: iki tarafın kadrosu, savaşta verilen komutlar, sonuç ve zaman.</li>
+<li>Bir adı bildirirsen: bildirilen ad, seçtiğin neden ve zaman.</li>
+</ul>
+<p>Başka oyuncular takma adını, puanını ve savunma ordunu görür. E-posta adresin ve hesap kimliğin onlara gösterilmez. Savaş kayıtları sezon bitince silinir, en çok 30 gün saklanır.</p>
+
 <h2>3. Amaçlar ve hukuki dayanak</h2>
 <div class="scroll">
 <table>
@@ -116,9 +128,11 @@
 <tr><td>Oyunu çalıştırmak ve uzaktan ayarlamak</td><td>2.4</td><td>Meşru menfaat</td></tr>
 <tr><td>Play Games ve Game Center liderlik tabloları</td><td>2.5</td><td>Senin isteğin (platform profilin)</td></tr>
 <tr><td>Haftalık liderlik tablosu</td><td>2.5</td><td>Sözleşmenin ifası (giriş yaptığında, senin isteğinle)</td></tr>
-<tr><td>Ad bildirimlerini incelemek</td><td>2.5</td><td>Meşru menfaat</td></tr>
+<tr><td>Ad bildirimlerini incelemek</td><td>2.5, 2.9</td><td>Meşru menfaat</td></tr>
+<tr><td>Er Meydanı: çevrim içi savaş ve sıralama</td><td>2.9</td><td>Sözleşmenin ifası (senin isteğinle)</td></tr>
 <tr><td>Reklam göstermek ve ölçmek</td><td>2.6</td><td>Açık rıza (izin penceresi, iOS izleme izni), meşru menfaat</td></tr>
 <tr><td>Kendi reklamlarımızı ölçmek</td><td>2.1</td><td>Açık rıza</td></tr>
+<tr><td>Kötüye kullanımı önlemek (uygulama doğrulaması)</td><td>2.8</td><td>Meşru menfaat</td></tr>
 </tbody>
 </table>
 </div>
@@ -130,11 +144,12 @@
 <tr><th scope="col">Hizmet</th><th scope="col">Sağlayıcı</th><th scope="col">Ne için</th></tr>
 </thead>
 <tbody>
-<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config</td><td>Google LLC / Google Ireland Ltd.</td><td>Analitik, çökme raporları, hesap, bulut kayıt, haftalık liderlik tablosu, yapılandırma</td></tr>
+<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td>Google LLC / Google Ireland Ltd.</td><td>Analitik, çökme raporları, hesap, bulut kayıt, haftalık liderlik tablosu, kötüye kullanımı önleme, yapılandırma</td></tr>
+<tr><td>Google Cloud (Cloud Run, Firestore)</td><td>Google LLC / Google Ireland Ltd.</td><td>Er Meydanı sunucusu (Avrupa Birliği)</td></tr>
 <tr><td>Google AdMob (reklam altyapısı ve izin yönetim platformu)</td><td>Google LLC / Google Ireland Ltd.</td><td>Reklam gösterimi ve ölçümü, reklam izni</td></tr>
 <tr><td>Google Ads</td><td>Google LLC / Google Ireland Ltd.</td><td>Oyunun kendi reklamlarının ölçümü</td></tr>
-<tr><td>Google Play Games, Google Play Faturalandırma</td><td>Google</td><td>Liderlik tablosu, ödeme</td></tr>
-<tr><td>Sign in with Apple, Game Center, App Store (iOS)</td><td>Apple</td><td>Giriş, liderlik tablosu, ödeme</td></tr>
+<tr><td>Google Play Games, Google Play Faturalandırma, Google Play Integrity</td><td>Google</td><td>Liderlik tablosu, ödeme, uygulama doğrulaması</td></tr>
+<tr><td>Sign in with Apple, Game Center, App Store, App Attest (iOS)</td><td>Apple</td><td>Giriş, liderlik tablosu, ödeme, uygulama doğrulaması</td></tr>
 <tr><td>RevenueCat</td><td>RevenueCat, Inc. (ABD)</td><td>Ürün ve fiyat bilgisi, satın alma doğrulama</td></tr>
 <tr><td>GitHub Pages (ludawn.com)</td><td>GitHub, Inc. (ABD)</td><td>Sunucu saati, web sitesi</td></tr>
 </tbody>
@@ -143,7 +158,7 @@
 <p>Reklam verileri 2.6'da anlatıldığı gibi Google ile paylaşılır. Bunların dışında verilerini üçüncü kişilere satmaz, kiralamaz ve 2.1'de anlatılan reklam ölçümü dışında pazarlama amacıyla aktarmayız. Yasal zorunluluk hâlinde yetkili makamlara bilgi verilebilir.</p>
 
 <h2>5. Yurt dışına aktarım</h2>
-<p>Sunucular Türkiye dışındadır. Bulut kayıt Google veri merkezlerinde tutulur. Yedeklerin şifreli bir kopyası Türkiye'de, Ludawn'ın kendi diskinde de saklanır. Analitik, çökme raporu, kimlik doğrulama, reklam (Google AdMob) ve RevenueCat verileri ABD dahil başka ülkelerde işlenebilir.</p>
+<p>Sunucular Türkiye dışındadır. Bulut kayıt Google veri merkezlerinde tutulur. Er Meydanı verileri Avrupa Birliği'ndeki Google Cloud sunucularında işlenir. Yedeklerin şifreli bir kopyası Türkiye'de, Ludawn'ın kendi diskinde de saklanır. Analitik, çökme raporu, kimlik doğrulama, uygulama doğrulaması, reklam (Google AdMob) ve RevenueCat verileri ABD dahil başka ülkelerde işlenebilir.</p>
 <p>Türkiye'den yurt dışına aktarım KVKK md. 9'a göre yapılır: sağlayıcılarla yapılan standart sözleşmelere ya da uygun güvencelere dayanır. Bunların bulunmadığı arızi aktarımlarda açık rızana başvurulur. AB ve Birleşik Krallık'tan aktarımlar sağlayıcıların standart sözleşme hükümlerine ve, uygun olduğunda, AB-ABD Veri Gizliliği Çerçevesi'ne dayanır.</p>
 
 <h2>6. Saklama süreleri</h2>
@@ -162,6 +177,8 @@
 <tr><td>Reklam verileri</td><td>Biz saklamayız. Google kendi saklama politikasına göre saklar.</td></tr>
 <tr><td>Satın alma kayıtları</td><td>Yasanın gerektirdiği süre boyunca (yasal saklama süreleri)</td></tr>
 <tr><td>Haftalık tablo kayıtları ve ad bildirimleri</td><td>Haftanın başından yaklaşık beş hafta sonra kendiliğinden silinir. Hesabını silersen tablodaki satırların da silinir.</td></tr>
+<tr><td>Er Meydanı kaydı (takma ad, puan, savunma kadrosu)</td><td>Hesabını silene kadar</td></tr>
+<tr><td>Er Meydanı savaş kayıtları</td><td>Savaş kayıtları sezon bitince silinir, en çok 30 gün saklanır.</td></tr>
 </tbody>
 </table>
 </div>
@@ -173,7 +190,7 @@
 <ul>
 <li><strong>Analitiği ve çökme raporlarını kapatmak:</strong> Ayarlar › "Anonim kullanım verisi".</li>
 <li><strong>Reklam iznini değiştirmek:</strong> Ayarlar › "Reklam gizlilik seçenekleri" (izin penceresinin gösterildiği bölgelerde). iOS izleme izni ve Android reklam kimliği için 2.6'ya bak.</li>
-<li><strong>Hesabını ve bulut kaydını silmek:</strong> Ayarlar › Hesap › "Hesabımı sil". Bulut kaydın ve hesabın silinir. Cihazdaki kayıt kalır ve misafir olarak oynamayı sürdürürsün. Satın alımların mağaza hesabında kalır ve geri yüklenebilir.</li>
+<li><strong>Hesabını ve bulut kaydını silmek:</strong> Ayarlar › Hesap › "Hesabımı sil". Bulut kaydın, Er Meydanı kaydın ve hesabın silinir. Cihazdaki kayıt kalır ve misafir olarak oynamayı sürdürürsün. Satın alımların mağaza hesabında kalır ve geri yüklenebilir.</li>
 <li><strong>Çıkış yapmak:</strong> Ayarlar › Hesap › "Çıkış yap".</li>
 </ul>
 <p>Uygulamayı açamıyorsan: <a href="/three-arrows/account-deletion/">Hesap ve veri silme sayfası</a>.</p>
@@ -205,7 +222,7 @@
 <ul>
 <li>You play as a guest, without an account. We do not ask for your name, phone number, address or contacts, or for photo, microphone or location permission.</li>
 <li>Anonymous usage data and crash reports are collected only if you tap <span lang="tr">"Kabul"</span> ("Accept"). You can turn them off at any time in Settings.</li>
-<li>The game shows optional rewarded ads and occasional interstitial ads. The ads are served by Google AdMob, and for this Google processes the advertising ID, an approximate location estimated from your IP address and device information. Where required, you are asked for ad consent first. On iOS you can refuse tracking (see 2.6).</li>
+<li>The game shows optional rewarded ads and interstitial ads. The ads are served by Google AdMob, and for this Google processes the advertising ID, an approximate location estimated from your IP address and device information. Where required, you are asked for ad consent first. On iOS you can refuse tracking (see 2.6).</li>
 <li>If you sign in (Google or Apple), your game save is stored in the cloud, linked to your account. You can delete your account from inside the game.</li>
 <li>We do not sell your data.</li>
 </ul>
@@ -251,7 +268,7 @@
 </ul>
 
 <h3>2.6 Ads</h3>
-<p>The game shows optional rewarded ads: you choose whether to watch an ad in return for a reward. Interstitial ads are occasional: they are shown only after the boss battle that comes every 10 waves on the wave line, and never on a timer. You can remove interstitial ads with the "Geçiş reklamı yok" ("No Interstitial Ads") item in the shop. The ads are served through Google AdMob (Google LLC / Google Ireland Ltd.). The ad service is not started and no consent is asked before the tutorial ends.</p>
+<p>The game shows optional rewarded ads: you choose whether to watch an ad in return for a reward. Interstitial ads are shown in two places. On the wave line, they appear only after the boss battle that comes every 10 waves. In the Weekly Challenge, one appears at the end of every attempt, and in the Field of Honour at the end of every battle. In the Weekly Challenge, if you watched a rewarded ad on the result screen, no interstitial ad is shown. Interstitial ads are never shown on a timer. The "Geçiş reklamı yok" ("No Interstitial Ads") item in the shop removes all interstitial ads. Rewarded ads stay optional. The ads are served through Google AdMob (Google LLC / Google Ireland Ltd.). The ad service is not started and no consent is asked before the tutorial ends. If you own both "No Interstitial Ads" and "Ad-Free Rewards", the ad library is never started; the ad consent message and the iOS tracking question are not shown either.</p>
 <p>To show and measure ads, for analytics and to prevent fraud, Google processes the following data:</p>
 <ul>
 <li>Advertising and device IDs: on Android the advertising ID and the app set ID, on iOS a device ID. The iOS advertising identifier (IDFA) is shared only if you allow tracking.</li>
@@ -269,6 +286,18 @@
 <p>If you are not signed in, your game save and settings stay only on your device; if you are signed in, a copy of your save is also kept in the cloud (see 2.2). Diagnostic logs stay only on your device. In the logs, email addresses are masked and sign-in tokens are not written. The data on the device is removed when you uninstall the app. On iPhone or iPad, if iCloud Backup is on, this data may be included in the device backup; that backup is in your Apple account and does not reach us.</p>
 <p>Notifications are optional: they tell you when your caravanserai is full or the Daily Caravan has arrived. They are scheduled on your device and are not sent from a server; no notification ID is collected for them. You can turn them off under <span lang="tr">Ayarlar › "Bildirimler"</span> (Settings › "Notifications").</p>
 
+<h3>2.8 App verification (abuse prevention)</h3>
+<p>The game uses Firebase App Check to verify that requests to the server come from the genuine app on an unmodified device. For this, Google Play Integrity on Android and Apple App Attest on iOS produce attestation information about the app and the device. This information is sent to Google for verification, and on iOS also to Apple. It is not used for advertising or tracking. Firebase does not retain the attestation material. The token issued is valid for at most 7 days. This check does not depend on your analytics choice.</p>
+<h3>2.9 Field of Honour (optional online battles)</h3>
+<p>The Field of Honour requires you to sign in with Apple or Google. Battles are checked and stored on our own server, on Google Cloud in the European Union. The server processes:</p>
+<ul>
+<li>Your account ID and your username (your Play Games or Game Center player name if you choose it; otherwise a name the game gives you).</li>
+<li>Your score and your defence line-up (your defending army).</li>
+<li>Your battle records: both line-ups, the commands given in the battle, the result and the time.</li>
+<li>If you report a name: the reported name, the reason you chose and the time.</li>
+</ul>
+<p>Other players see your username, your score and your defending army. They are not shown your email address or your account ID. Battle records are deleted when the season ends and are kept for 30 days at most.</p>
+
 <h2>3. Purposes and legal basis</h2>
 <div class="scroll">
 <table>
@@ -282,9 +311,11 @@
 <tr><td>Running the game and configuring it remotely</td><td>2.4</td><td>Legitimate interest</td></tr>
 <tr><td>Play Games and Game Center leaderboards</td><td>2.5</td><td>Your request (your platform profile)</td></tr>
 <tr><td>Weekly leaderboard</td><td>2.5</td><td>Performance of a contract (when you sign in, at your request)</td></tr>
-<tr><td>Reviewing name reports</td><td>2.5</td><td>Legitimate interest</td></tr>
+<tr><td>Reviewing name reports</td><td>2.5, 2.9</td><td>Legitimate interest</td></tr>
+<tr><td>Field of Honour: online battles and ranking</td><td>2.9</td><td>Performance of the contract (at your request)</td></tr>
 <tr><td>Showing and measuring ads</td><td>2.6</td><td>Consent (consent message, iOS tracking permission), legitimate interest</td></tr>
 <tr><td>Measuring our own ads</td><td>2.1</td><td>Consent</td></tr>
+<tr><td>Preventing abuse (app verification)</td><td>2.8</td><td>Legitimate interest</td></tr>
 </tbody>
 </table>
 </div>
@@ -297,11 +328,12 @@
 <tr><th scope="col">Service</th><th scope="col">Provider</th><th scope="col">Used for</th></tr>
 </thead>
 <tbody>
-<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config</td><td>Google LLC / Google Ireland Ltd.</td><td>Analytics, crash reports, account, cloud save, weekly leaderboard, configuration</td></tr>
+<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td>Google LLC / Google Ireland Ltd.</td><td>Analytics, crash reports, account, cloud save, weekly leaderboard, abuse prevention, configuration</td></tr>
+<tr><td>Google Cloud (Cloud Run, Firestore)</td><td>Google LLC / Google Ireland Ltd.</td><td>Field of Honour server (European Union)</td></tr>
 <tr><td>Google AdMob (ad service and consent management platform)</td><td>Google LLC / Google Ireland Ltd.</td><td>Showing and measuring ads, ad consent</td></tr>
 <tr><td>Google Ads</td><td>Google LLC / Google Ireland Ltd.</td><td>Measuring the game's own ads</td></tr>
-<tr><td>Google Play Games, Google Play Billing</td><td>Google</td><td>Leaderboard, payment</td></tr>
-<tr><td>Sign in with Apple, Game Center, App Store (iOS)</td><td>Apple</td><td>Sign-in, leaderboard, payment</td></tr>
+<tr><td>Google Play Games, Google Play Billing, Google Play Integrity</td><td>Google</td><td>Leaderboard, payment, app verification</td></tr>
+<tr><td>Sign in with Apple, Game Center, App Store, App Attest (iOS)</td><td>Apple</td><td>Sign-in, leaderboard, payment, app verification</td></tr>
 <tr><td>RevenueCat</td><td>RevenueCat, Inc. (USA)</td><td>Product and price information, purchase validation</td></tr>
 <tr><td>GitHub Pages (ludawn.com)</td><td>GitHub, Inc. (USA)</td><td>Server time, website</td></tr>
 </tbody>
@@ -310,7 +342,7 @@
 <p>Ad data is shared with Google as described in 2.6. Apart from these, we do not sell or rent your data, or pass it to third parties for marketing other than the ad measurement described in 2.1. Information may be given to the competent authorities where the law requires it.</p>
 
 <h2>5. International transfers</h2>
-<p>The servers are outside Türkiye. The cloud save is kept in Google data centres. An encrypted copy of the backups is also kept in Türkiye, on Ludawn's own disk. Analytics, crash report, authentication, ad (Google AdMob) and RevenueCat data may be processed in other countries, including the USA.</p>
+<p>The servers are outside Türkiye. The cloud save is kept in Google data centres. Field of Honour data is processed on Google Cloud servers in the European Union. An encrypted copy of the backups is also kept in Türkiye, on Ludawn's own disk. Analytics, crash report, authentication, app verification, ad (Google AdMob) and RevenueCat data may be processed in other countries, including the USA.</p>
 <p>Transfers from Türkiye abroad are made under Article 9 of KVKK: they rely on standard contracts with the providers or other appropriate safeguards. Where these are not available, occasional transfers rely on your explicit consent. Transfers from the EU and the United Kingdom rely on the providers' standard contractual clauses and, where applicable, the EU-U.S. Data Privacy Framework.</p>
 
 <h2>6. Retention</h2>
@@ -329,6 +361,8 @@
 <tr><td>Ad data</td><td>We do not keep it. Google keeps it under its own retention policy.</td></tr>
 <tr><td>Purchase records</td><td>For as long as the law requires (statutory retention periods)</td></tr>
 <tr><td>Weekly leaderboard records and name reports</td><td>Deleted automatically about five weeks after the start of the week. If you delete your account, your leaderboard rows are deleted as well.</td></tr>
+<tr><td>Field of Honour record (username, score, defence line-up)</td><td>Until you delete your account</td></tr>
+<tr><td>Field of Honour battle records</td><td>Battle records are deleted when the season ends and are kept for 30 days at most.</td></tr>
 </tbody>
 </table>
 </div>
@@ -340,7 +374,7 @@
 <ul>
 <li><strong>Turn off analytics and crash reports:</strong> <span lang="tr">Ayarlar › "Anonim kullanım verisi"</span> (Settings › "Anonymous usage data").</li>
 <li><strong>Change your ad consent:</strong> <span lang="tr">Ayarlar › "Reklam gizlilik seçenekleri"</span> (Settings › "Ad privacy options"), in the regions where the consent message is shown. For the iOS tracking permission and the Android advertising ID, see 2.6.</li>
-<li><strong>Delete your account and cloud save:</strong> <span lang="tr">Ayarlar › Hesap › "Hesabımı sil"</span> (Settings › Account › "Delete my account"). Your cloud save and account are deleted. The save on your device stays and you keep playing as a guest. Your purchases stay in your store account and can be restored.</li>
+<li><strong>Delete your account and cloud save:</strong> <span lang="tr">Ayarlar › Hesap › "Hesabımı sil"</span> (Settings › Account › "Delete my account"). Your cloud save, your Field of Honour record and your account are deleted. The save on your device stays and you keep playing as a guest. Your purchases stay in your store account and can be restored.</li>
 <li><strong>Sign out:</strong> <span lang="tr">Ayarlar › Hesap › "Çıkış yap"</span> (Settings › Account › "Sign out").</li>
 </ul>
 <p>If you cannot open the app: <a href="/three-arrows/account-deletion/#en">Account and data deletion page</a>.</p>
