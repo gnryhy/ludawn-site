@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "2V8BF6TPQ8.com.ludawn.kestik"
+        ],
+        "components": [
+          {
+            "/": "/kestik/oda/"
+          }
+        ]
+      }
+    ]
+  }
+}

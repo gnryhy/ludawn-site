@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Kestik! · Oda</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px 18px 32px;
+    background: #14101f; color: #f3eefc;
+    font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; color: #cfc6e3; }
+  .code {
+    margin: 18px 0 8px; padding: 18px 12px; border-radius: 18px;
+    background: #231b38; border: 1px solid #3a2f58;
+    font-size: 44px; letter-spacing: .12em; font-weight: 700; color: #ffd36b;
+    font-variant-numeric: tabular-nums; word-spacing: .2em;
+  }
+  button {
+    display: block; width: 100%; margin: 10px 0 0; padding: 14px 16px;
+    border-radius: 14px; border: 0; font: inherit; font-weight: 600;
+    text-decoration: none; text-align: center; cursor: pointer;
+  }
+  button { background: #ffd36b; color: #241a05; }
+  .soon { margin: 18px 0 0; color: #f3eefc; font-weight: 600; }
+  .note { font-size: 14px; color: #9d93b8; margin-top: 18px; }
+  .lang { margin-top: 22px; font-size: 14px; }
+  .lang button { display: inline; width: auto; margin: 0 4px; padding: 6px 10px;
+    background: transparent; color: #cfc6e3; border: 1px solid #3a2f58; font-weight: 500; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 data-tr="Bir arkadaşın seni Kestik!'te oynamaya çağırdı"
+      data-en="A friend asked you to play Kestik!"></h1>
+
+  <div id="ok" hidden>
+    <p data-tr="Oyun yüklüyse bu bağlantı oyunu açar. Yüklü değilse oyunu yükle, sonra bu kodu Arkadaşınla oyna › Odaya katıl'a yaz."
+       data-en="If the game is installed, this link opens it. If not, install the game, then enter this code in Play a friend › Join a room."></p>
+    <div class="code" id="code" aria-live="polite"></div>
+    <button id="copy" type="button" data-tr="Kodu kopyala" data-en="Copy the code"></button>
+  </div>
+
+  <div id="bad" hidden>
+    <p data-tr="Bu bağlantıdaki kod geçerli görünmüyor. Arkadaşından kodu bir kez daha isteyebilirsin."
+       data-en="The code in this link doesn't look right. You can ask your friend for it again."></p>
+  </div>
+
+  <p class="soon" data-tr="Kestik! yakında App Store ve Google Play'de."
+     data-en="Kestik! is coming soon to the App Store and Google Play."></p>
+
+  <p class="note"
+     data-tr="Kod kısa süre geçerlidir: oda, arkadaşın odadayken açık kalır."
+     data-en="The code only works for a short time: the room stays open while your friend is in it."></p>
+
+  <div class="lang">
+    <button type="button" data-set="tr">Türkçe</button>
+    <button type="button" data-set="en">English</button>
+  </div>
+</main>
+<script>
+(function () {
+  // The alphabet of a room code: no vowels, no Q, W, X, none of 0 O 1 I L.
+  var ALPHABET = '23456789BCDFGHJKMNPRSTVYZ';
+  var raw = new URLSearchParams(location.search).getAll('k');
+  var code = raw.length === 1 ? raw[0].toUpperCase() : '';
+  var valid = code.length === 6 && code.split('').every(function (c) { return ALPHABET.indexOf(c) >= 0; });
+
+  function say(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-tr]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+  }
+  var lang = (navigator.language || 'en').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+  say(lang);
+  document.querySelectorAll('[data-set]').forEach(function (b) {
+    b.addEventListener('click', function () { lang = b.getAttribute('data-set'); say(lang); });
+  });
+
+  document.getElementById(valid ? 'ok' : 'bad').hidden = false;
+  if (valid) {
+    document.getElementById('code').textContent = code.slice(0, 3) + ' ' + code.slice(3);
+    document.getElementById('copy').addEventListener('click', function () {
+      var done = function () {
+        var b = document.getElementById('copy');
+        b.textContent = lang === 'tr' ? 'Kopyalandı' : 'Copied';
+        setTimeout(function () { say(lang); }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, done);
+      } else {
+        var t = document.createElement('textarea');
+        t.value = code; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(t); done();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
