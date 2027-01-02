@@ -27,7 +27,7 @@
 
 <article class="doc" id="tr" lang="tr">
 <h1>Gizlilik Politikası</h1>
-<p class="muted">Son güncelleme: 31 Aralık 2026</p>
+<p class="muted">Son güncelleme: 2 Ocak 2027</p>
 <div class="box">
 <p><strong>Oyun:</strong> Üç Ok: Selçuklu Seferi (mağaza adı: Three Arrows: Seljuk Campaign; paket adı <code>com.ludawn.selcuklular</code>)<br>
 <strong>Veri sorumlusu:</strong> Yahya Güner (Ludawn)<br>
@@ -82,6 +82,7 @@
 <li>Android: Google Play Games. Play Games profilin varsa oyun açılışta sessizce giriş dener ve puanlarını Google'a gönderir. Tabloda Play Games oyuncu adın görünür. Play Games'e giriş yapılmamışsa puan gönderilmez. Bu veriler Google'ın kendi gizlilik politikasına tabidir ve Play Games ayarlarından yönetilir.</li>
 <li>iOS: Apple Game Center. Aynı şekilde Apple'ın koşullarına tabidir.</li>
 <li><strong>Haftalık meydan okuma:</strong> Apple ya da Google ile giriş yaptıysan haftalık derecen oyunun kendi liderlik tablosuna yazılır (Google Cloud Firestore). Öbür oyuncular görünen adını, kademeni ve evreni görür. Kayıtta ayrıca platformun (iOS ya da Android), oyunun derleme numarası ve meydan okumanın zamanı bulunur. Görünen ad, sen seçersen Play Games ya da Game Center oyuncu adındır; seçmezsen oyunun verdiği bir addır. Hesap kimliğin, e-posta adresin ve Google hesabındaki adın yazılmaz; satırın, hesap kimliğinden üretilen ve her hafta değişen bir kodla tutulur. Giriş yapmadıysan tabloya bir şey yazılmaz. Bir oyuncunun adını bildirirsen bildirilen satır, görünen ad, seçtiğin neden ve zaman kaydedilir; kayıtta kimliğin yazmaz, yalnız aynı bildirimin yinelenmesini önleyen bir kod bulunur. Bildirimleri yalnız biz okuruz ve uygunsuz bir adı herkesten gizleyebiliriz.</li>
+<li><strong>Sefer tablosu:</strong> Apple ya da Google ile giriş yaptıysan sefer puanın ve ulaştığın en yüksek dalga, bulut kaydından hesaplanıp oyunun kendi liderlik tablosuna yazılır (Google Cloud Firestore). Öbür oyuncular oyunun sana verdiği adı, unvanını, puanını ve dalganı görür. Hesap kimliğin, e-posta adresin ve Google hesabındaki adın yazılmaz; satırın, hesap kimliğinden üretilen bir kodla tutulur. Hesabını silersen satırın da silinir.</li>
 </ul>
 
 <h3>2.6 Reklamlar</h3>
@@ -129,6 +130,7 @@
 <tr><td>Oyunu çalıştırmak ve uzaktan ayarlamak</td><td>2.4</td><td>Meşru menfaat</td></tr>
 <tr><td>Play Games ve Game Center liderlik tabloları</td><td>2.5</td><td>Senin isteğin (platform profilin)</td></tr>
 <tr><td>Haftalık liderlik tablosu</td><td>2.5</td><td>Sözleşmenin ifası (giriş yaptığında, senin isteğinle)</td></tr>
+<tr><td>Sefer tablosu</td><td>2.5</td><td>Sözleşmenin ifası (giriş yaptığında)</td></tr>
 <tr><td>Ad bildirimlerini incelemek</td><td>2.5, 2.9</td><td>Meşru menfaat</td></tr>
 <tr><td>Er Meydanı: çevrim içi savaş ve sıralama</td><td>2.9</td><td>Sözleşmenin ifası (senin isteğinle)</td></tr>
 <tr><td>Reklam göstermek ve ölçmek</td><td>2.6</td><td>Açık rıza (izin penceresi, iOS izleme izni), meşru menfaat</td></tr>
@@ -145,7 +147,7 @@
 <tr><th scope="col">Hizmet</th><th scope="col">Sağlayıcı</th><th scope="col">Ne için</th></tr>
 </thead>
 <tbody>
-<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td data-label="Sağlayıcı">Google LLC / Google Ireland Ltd.</td><td data-label="Ne için">Analitik, çökme raporları, hesap, bulut kayıt, haftalık liderlik tablosu, kötüye kullanımı önleme, yapılandırma</td></tr>
+<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td data-label="Sağlayıcı">Google LLC / Google Ireland Ltd.</td><td data-label="Ne için">Analitik, çökme raporları, hesap, bulut kayıt, haftalık liderlik tablosu, sefer tablosu, kötüye kullanımı önleme, yapılandırma</td></tr>
 <tr><td>Google Cloud (Cloud Run, Firestore)</td><td data-label="Sağlayıcı">Google LLC / Google Ireland Ltd.</td><td data-label="Ne için">Er Meydanı sunucusu (Avrupa Birliği)</td></tr>
 <tr><td>Google AdMob (reklam altyapısı ve izin yönetim platformu)</td><td data-label="Sağlayıcı">Google LLC / Google Ireland Ltd.</td><td data-label="Ne için">Reklam gösterimi ve ölçümü, reklam izni</td></tr>
 <tr><td>Google Ads</td><td data-label="Sağlayıcı">Google LLC / Google Ireland Ltd.</td><td data-label="Ne için">Oyunun kendi reklamlarının ölçümü</td></tr>
@@ -178,6 +180,7 @@
 <tr><td>Reklam verileri</td><td>Biz saklamayız. Google kendi saklama politikasına göre saklar.</td></tr>
 <tr><td>Satın alma kayıtları</td><td>Yasanın gerektirdiği süre boyunca (yasal saklama süreleri)</td></tr>
 <tr><td>Haftalık tablo kayıtları ve ad bildirimleri</td><td>Haftanın başından yaklaşık beş hafta sonra kendiliğinden silinir. Hesabını silersen tablodaki satırların da silinir.</td></tr>
+<tr><td>Sefer tablosu satırın</td><td>Bulut kaydın durduğu sürece. Hesabını silersen satırın da silinir.</td></tr>
 <tr><td>Er Meydanı kaydı (takma ad, puan, savunma kadrosu)</td><td>Hesabını silene kadar</td></tr>
 <tr><td>Er Meydanı savaş kayıtları</td><td>Savaş kayıtları sezon bittikten sonra iki gün içinde silinir, en çok 30 gün saklanır.</td></tr>
 </tbody>
@@ -211,7 +214,7 @@
 
 <article class="doc" id="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: 31 December 2026</p>
+<p class="muted">Last updated: 2 January 2027</p>
 <div class="box">
 <p><strong>Game:</strong> Three Arrows: Seljuk Campaign (Turkish title: <span lang="tr">Üç Ok: Selçuklu Seferi</span>; package name <code>com.ludawn.selcuklular</code>)<br>
 <strong>Data controller:</strong> Yahya Güner (Ludawn)<br>
@@ -266,6 +269,7 @@
 <li>Android: Google Play Games. If you have a Play Games profile, the game tries a silent sign-in at launch and sends your scores to Google. Your Play Games player name is shown on the leaderboard. If you are not signed in to Play Games, no score is sent. This data is subject to Google's own privacy policy and is managed in the Play Games settings.</li>
 <li>iOS: Apple Game Center. In the same way, it is subject to Apple's terms.</li>
 <li><strong>Weekly Challenge:</strong> If you are signed in with Apple or Google, your weekly result is written to the game's own leaderboard (Google Cloud Firestore). Other players see your display name, tier and stage. The record also holds your platform (iOS or Android), the game's build number and the time of the attempt. The display name is your Play Games or Game Center player name if you choose to show it, and otherwise a name the game gives you. Your account ID, your email address and the name on your Google account are not written; your row is kept under a code made from your account ID that changes every week. If you are not signed in, nothing is written to the leaderboard. If you report a player's name, the reported row, the name shown, the reason you chose and the time are recorded; the record does not name you and holds only a code that prevents the same report from being repeated. Only we read the reports, and we can hide an inappropriate name for everyone.</li>
+<li><strong>Campaign leaderboard:</strong> If you are signed in with Apple or Google, your campaign score and the highest wave you have reached are calculated from your cloud save and written to the game's own leaderboard (Google Cloud Firestore). Other players see the name the game gives you, your title, your score and your wave. Your account ID, your email address and the name on your Google account are not written; your row is kept under a code derived from your account ID. If you delete your account, your row is deleted as well.</li>
 </ul>
 
 <h3>2.6 Ads</h3>
@@ -313,6 +317,7 @@
 <tr><td>Running the game and configuring it remotely</td><td>2.4</td><td>Legitimate interest</td></tr>
 <tr><td>Play Games and Game Center leaderboards</td><td>2.5</td><td>Your request (your platform profile)</td></tr>
 <tr><td>Weekly leaderboard</td><td>2.5</td><td>Performance of a contract (when you sign in, at your request)</td></tr>
+<tr><td>Campaign leaderboard</td><td>2.5</td><td>Performance of a contract (when you sign in)</td></tr>
 <tr><td>Reviewing name reports</td><td>2.5, 2.9</td><td>Legitimate interest</td></tr>
 <tr><td>Field of Honour: online battles and ranking</td><td>2.9</td><td>Performance of the contract (at your request)</td></tr>
 <tr><td>Showing and measuring ads</td><td>2.6</td><td>Consent (consent message, iOS tracking permission), legitimate interest</td></tr>
@@ -330,7 +335,7 @@
 <tr><th scope="col">Service</th><th scope="col">Provider</th><th scope="col">Used for</th></tr>
 </thead>
 <tbody>
-<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td data-label="Provider">Google LLC / Google Ireland Ltd.</td><td data-label="Used for">Analytics, crash reports, account, cloud save, weekly leaderboard, abuse prevention, configuration</td></tr>
+<tr><td>Firebase Analytics, Crashlytics, Authentication, Cloud Firestore, Remote Config, App Check</td><td data-label="Provider">Google LLC / Google Ireland Ltd.</td><td data-label="Used for">Analytics, crash reports, account, cloud save, weekly leaderboard, campaign leaderboard, abuse prevention, configuration</td></tr>
 <tr><td>Google Cloud (Cloud Run, Firestore)</td><td data-label="Provider">Google LLC / Google Ireland Ltd.</td><td data-label="Used for">Field of Honour server (European Union)</td></tr>
 <tr><td>Google AdMob (ad service and consent management platform)</td><td data-label="Provider">Google LLC / Google Ireland Ltd.</td><td data-label="Used for">Showing and measuring ads, ad consent</td></tr>
 <tr><td>Google Ads</td><td data-label="Provider">Google LLC / Google Ireland Ltd.</td><td data-label="Used for">Measuring the game's own ads</td></tr>
@@ -363,6 +368,7 @@
 <tr><td>Ad data</td><td>We do not keep it. Google keeps it under its own retention policy.</td></tr>
 <tr><td>Purchase records</td><td>For as long as the law requires (statutory retention periods)</td></tr>
 <tr><td>Weekly leaderboard records and name reports</td><td>Deleted automatically about five weeks after the start of the week. If you delete your account, your leaderboard rows are deleted as well.</td></tr>
+<tr><td>Your campaign leaderboard row</td><td>For as long as your cloud save exists. If you delete your account, your row is deleted as well.</td></tr>
 <tr><td>Field of Honour record (username, score, defence line-up)</td><td>Until you delete your account</td></tr>
 <tr><td>Field of Honour battle records</td><td>Battle records are deleted within two days after the season ends and are kept for 30 days at most.</td></tr>
 </tbody>
